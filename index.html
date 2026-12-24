@@ -1,0 +1,695 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>프로젝트 작업실</title><style>:root{color-scheme:dark;--bg:#0c0d10;--panel:#15171c;--panel-alt:#1b1e24;--edge:#2a2e37;--text:#f6f7f9;--muted:#b4b9c5;--dim:#9da3b1;--yellow:#fbe060;--ink:#15150d;font:16px/1.55 system-ui,-apple-system,"Malgun Gothic",sans-serif}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}a{color:inherit}button,.button{border:1px solid var(--edge);border-radius:10px;color:var(--text);background:#1c1f26;min-height:40px;padding:.48rem .8rem;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;font-weight:650;font-size:.875rem;text-align:center}button:hover,.button:hover{border-color:var(--yellow);color:var(--yellow)}button:disabled{opacity:.55;cursor:default}button.primary,.button.primary{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}button.primary:hover,.button.primary:hover{background:#ffeb91}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}h1,h2,h3,p,dl{margin:0}h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.044em}svg{display:block}.icon{flex:none;width:20px;height:20px;display:inline-grid;place-items:center}.icon svg{width:100%;height:100%}.muted{color:var(--muted)}.quiet{color:var(--dim)}.num{font-variant-numeric:tabular-nums}.eyebrow{letter-spacing:.11em;font-size:.8125rem;font-weight:800}.line,.row,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.line{justify-content:space-between}.buttons{gap:.5rem}.top{border-bottom:1px solid var(--edge);background:#101116}.shell{width:min(100% - 64px,1580px);margin:auto}.top>.shell{min-height:70px;padding:.65rem 0}.brand{border:0;background:transparent;padding:0;min-height:44px;font-size:1rem;font-weight:850;letter-spacing:-.035em;gap:.7rem}.brand .mark{width:36px;height:36px;background:var(--yellow);color:#171507;border-radius:11px;display:grid;place-items:center;font-size:1.25rem}.top .date{color:var(--muted);font-size:.875rem}.top .private{display:flex;gap:.4rem;align-items:center;color:var(--muted);font-size:.875rem;border-left:1px solid var(--edge);padding-left:.85rem;margin-left:.3rem}.private .icon{width:16px;height:16px}.mobile{display:none}
+.intro{padding:30px 0 22px}.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:208px;background:var(--yellow);color:var(--ink);overflow:hidden;border-radius:22px;border:1px solid #fce780}.hero-copy{z-index:1;padding:34px clamp(24px,4vw,65px)}.hero h1{font-size:clamp(2.05rem,4.5vw,4.05rem);font-weight:880;line-height:1.12;margin-top:.4rem}.hero p:last-child{font-weight:650;margin-top:.62rem;font-size:1rem;color:#33311b}.hero-visual{position:relative;height:100%;min-height:120px;overflow:hidden;mask-image:linear-gradient(90deg,transparent 0%,black 16%)}.hero-visual svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.overview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2.05rem 0 .8rem}.overview-head h2{font-size:1.28rem}.overview-head span,.focus-kicker{font-size:.875rem;color:var(--muted)}.focus{display:grid;grid-template-columns:1fr 1fr;gap:12px}.focus button,.focus>.muted{min-width:0;min-height:78px;border-radius:14px;border:1px solid var(--edge);background:var(--panel);padding:12px 16px;justify-content:flex-start;text-align:left}.focus button .focus-icon{width:37px;height:37px;border-radius:10px;background:#fbe06019;color:var(--yellow);display:grid;place-items:center;flex:none}.focus button .focus-copy{display:grid;gap:.12rem;min-width:0}.focus button .focus-title{font-size:.975rem;font-weight:800;overflow:hidden;text-overflow:ellipsis}.focus button .focus-kicker{font-size:.875rem}.focus button.selected{border-color:#766638}.focus button:hover{background:#201f19;border-color:var(--yellow)}.message{min-height:1.3em;font-size:.875rem;color:var(--dim)}.intro>.message{margin-top:10px;text-align:right}.msgerr{color:#ffaea5}.room-mode .hero,.room-mode .overview-head,.room-mode .focus{display:none}.room-mode .intro{padding:8px 0}.room-mode .intro>.message{margin:0}.workspace{padding-bottom:42px;display:grid;grid-template-columns:228px minmax(0,1fr) 300px;gap:20px;align-items:start}.workspace.overview{grid-template-columns:minmax(0,1fr)}.workspace.overview>.side,.workspace.overview>.assistant{display:none}.workspace.overview>.main{padding:0}.side{min-width:0;padding:12px 0}.side h2{font-size:.9rem;color:var(--muted);letter-spacing:0;margin:.7rem .45rem 1rem}.side .home{width:100%;justify-content:flex-start;background:var(--panel);margin-bottom:.75rem}.side details{border-bottom:1px solid #24272f;padding:.27rem 0}.side summary{display:flex;align-items:center;gap:9px;list-style:none;font-size:.9rem;font-weight:750;cursor:pointer;padding:.53rem .35rem;border-radius:8px}.side summary::-webkit-details-marker{display:none}.side summary:hover{color:var(--yellow);background:var(--panel)}.side summary .icon{width:17px;height:17px;color:var(--yellow)}.side summary i{width:7px;height:7px;border-bottom:1.5px solid var(--dim);border-right:1.5px solid var(--dim);transform:rotate(-45deg);margin-left:auto;margin-right:4px}.side details[open] summary i{transform:rotate(45deg)}.side ul{list-style:none;padding:0 0 .35rem .65rem;margin:.1rem 0 0 .75rem;border-left:1px solid var(--edge)}.side li button{font-weight:600;display:block;text-align:left;width:100%;background:none;border:1px solid transparent;min-height:36px;padding:.38rem .5rem;line-height:1.42}.side li button[aria-current]{background:#2b2819;border-color:#4e4323;color:var(--yellow)}.side li button:hover{color:var(--yellow)}.main{min-width:0;scroll-margin-top:.6rem;outline:none}.section-title{font-size:clamp(1.45rem,3vw,2rem);font-weight:850}.shelf-head{margin:5px 0 14px}.shelf-head .muted{font-size:.875rem}
+.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.project-card{grid-column:span 4;position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;min-height:150px;gap:14px;background:#15171c;border:1px solid var(--edge);border-radius:17px;padding:18px;text-align:left;overflow:hidden}.project-card.featured{grid-column:span 6;min-height:180px;background:radial-gradient(ellipse at top right,#3c3418 0%,#1a1a1a 62%);border-color:#504729}.project-card.featured.music{background:radial-gradient(ellipse at top right,#27243d 0%,#18181f 62%);border-color:#3e3757}.project-card:hover{background:#22232a;border-color:var(--yellow);color:var(--text)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:6px}.icon.tile{height:39px;width:39px;border-radius:11px;background:#282a32;color:var(--yellow)}.icon.tile svg{width:21px;height:21px}.featured .icon.tile{background:#fbe060;color:#1b180c}.featured.music .icon.tile{background:#d3c3ff;color:#251744}.project-card .badge{color:#c9ccd5;font-size:.875rem;font-weight:600}.project-card .card-name{font-size:clamp(1.05rem,2.1vw,1.4rem);font-weight:860;letter-spacing:-.055em;overflow-wrap:anywhere}.project-card.featured .card-name{font-size:clamp(1.25rem,2.75vw,1.9rem)}.card-meta{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.875rem}.mini-strip{display:flex;gap:3px;min-width:48px;max-width:95px;flex:1;margin-left:auto}.mini-strip i{height:5px;flex:1;border-radius:9px;background:#474b57}.mini-strip .active{background:#e9ce59}.mini-strip .done{background:#72d5ab}.mini-strip .hold{background:#777689}
+.room-head{padding:23px 24px;border:1px solid var(--edge);border-radius:18px;background:radial-gradient(ellipse at top right,#302b19 0%,#17191e 58%);margin-bottom:14px}.room-head .crumb{color:var(--yellow);font-size:.875rem;font-weight:750;letter-spacing:0;margin-bottom:6px}.room-head h2{font-size:clamp(1.65rem,3vw,2.5rem);line-height:1.22;margin-bottom:14px}.room-head .room-icon{margin-bottom:12px}.room-head .row{gap:6px}.tag,.pill{display:inline-flex;align-items:center;padding:.18rem .55rem;border-radius:7px;font-size:.875rem;background:#242731;color:#d6dae4;font-weight:650}.tag.gray{background:#252832;color:#d7dbe5}.pill[data-status="진행 중"]{background:#383018;color:#ffdf6d}.pill[data-status="완료"]{background:#17392f;color:#94e5c5}.pill[data-status="보류"]{background:#302a3d;color:#d7c9f2}.box,.tasks,.assistant{padding:17px 20px;background:var(--panel);border:1px solid var(--edge);border-radius:15px;margin-bottom:14px;min-width:0}.box h3,.tasks h3{font-size:1.13rem}.now .status-copy{margin:.35rem 0 .85rem;color:var(--muted);font-size:.9375rem}.next-action{padding:11px 13px;background:#27241a;border-left:3px solid var(--yellow);border-radius:0 9px 9px 0}.next-action strong{display:block;color:var(--yellow);font-size:.875rem;margin-bottom:.16rem}.next-action p{font-size:1rem;font-weight:650;overflow-wrap:anywhere}.fold{margin-top:14px;border-top:1px solid var(--edge);padding-top:10px}.fold summary{color:var(--muted);cursor:pointer;font-size:.875rem;font-weight:650}.fold p,.fold dl{margin:.6rem 0}.fold button{margin-top:.35rem}dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.25rem .8rem}dt{color:var(--muted);font-size:.875rem}dd{margin:0;overflow-wrap:anywhere;font-size:.9375rem}.task{padding:12px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-top:1px solid var(--edge);margin-top:10px}.task:last-child{padding-bottom:0}.task strong{display:block;margin:.34rem 0 .14rem;font-size:1rem}.task p,.task .muted{font-size:.875rem}.task .buttons{justify-content:flex-end;min-width:110px}.task .buttons button{min-height:34px;padding:.3rem .5rem}.links{display:grid;gap:.45rem;margin:.55rem 0 0}.links a{color:var(--yellow);font-size:.9375rem;text-underline-offset:4px}.assistant{background:#181a20;margin-top:0;border-color:#3e3829;padding:16px}.assisthead{display:flex;align-items:center;gap:9px;margin-bottom:8px}.assisthead h2{font-size:1.13rem}.assisthead .icon{color:var(--yellow)}.assistant>p{font-size:.875rem;margin-bottom:12px}.assistant .button{display:flex;width:100%;margin-top:8px}.assistant .fold textarea{margin:10px 0;height:170px;resize:vertical;font-size:.875rem}.assistant .message{margin:.45rem 0}.assistant .open-note{display:block;margin:.5rem 0 0;color:var(--dim);font-size:.875rem}.plan label{min-width:88px;flex:1}.plan .row{margin:10px 0;align-items:end}.plan output{display:block;font-weight:850;color:var(--yellow);background:#282418;border-radius:10px;padding:11px 13px}.plan small{display:block;color:var(--muted);margin:.5rem 0;font-size:.875rem}label{display:block;color:var(--muted);font-size:.875rem}input,select,textarea{display:block;width:100%;min-width:0;margin-top:4px;border:1px solid #424653;border-radius:8px;background:#101116;color:var(--text);padding:.55rem .64rem}textarea{min-height:85px}.overlay{max-height:85vh;width:min(490px,calc(100% - 24px));overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--edge);border-radius:15px;padding:20px}.overlay::backdrop{background:#000a}.overlay h2{margin-bottom:10px}.overlay #fields{display:grid;gap:.5rem}.overlay .buttons{justify-content:flex-end;margin-top:.7rem}
+@media(min-width:1280px){.assistant,.side{position:sticky;top:18px}.side{max-height:calc(100vh - 34px);overflow:auto}}
+@media(max-width:1160px){.shell{width:calc(100% - 44px)}.workspace{grid-template-columns:190px minmax(0,1fr) 255px;gap:14px}.project-card{padding:15px}}
+@media(max-width:960px){.workspace{grid-template-columns:190px minmax(0,1fr)}.assistant{grid-column:2;grid-row:2}.side{grid-row:span 2}.project-card{grid-column:span 6}}
+@media(max-width:690px){.shell{width:calc(100% - 28px)}.top>.shell{min-height:59px}.brand .mark{width:31px;height:31px}.top .date,.top .private{display:none}.mobile{display:inline-flex;min-height:40px}.intro{padding:12px 0 14px}.hero{grid-template-columns:minmax(0,1fr) minmax(0,.53fr);min-height:153px;border-radius:17px}.hero-copy{padding:18px 0 18px 17px}.hero h1{font-size:clamp(1.75rem,6vw,2.8rem)}.hero p:last-child{font-size:.9rem}.overview-head{margin:1.25rem 0 .55rem}.focus,.cards{gap:8px}.focus button,.focus>.muted{padding:9px;min-height:72px}.focus button .focus-icon{display:none}.focus button .focus-title{font-size:.875rem}.focus button .focus-kicker{font-size:.875rem}.intro>.message{margin-top:7px}.workspace{grid-template-columns:minmax(0,1fr);gap:6px}.assistant{grid-column:auto;grid-row:auto}.side{display:none;grid-row:auto;padding:0 0 9px}.side.shown,.workspace.overview>.side.shown{display:block}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.project-card,.project-card.featured{grid-column:auto;min-height:135px;padding:12px;gap:9px;border-radius:12px}.card-meta{font-size:.875rem;line-height:1.3}.mini-strip{margin-left:0;min-width:28px;max-width:50px}.project-card .badge{font-size:.875rem}.room-head,.box,.tasks,.assistant{padding:13px 14px;margin-bottom:9px}.task{flex-wrap:wrap}.task .buttons{justify-content:flex-start}.room-mode .intro>.message{text-align:left}.shelf-head{margin:4px 0 9px}}
+@media(prefers-reduced-motion:no-preference){button,a{transition:background-color .17s,border-color .17s,color .17s}.project-card:hover{transform:translateY(-2px)}.project-card{transition:transform .18s,border-color .18s,background-color .18s}}
+
+@media(min-width:1250px){.cards{grid-template-columns:repeat(10,minmax(0,1fr))}.project-card.featured{grid-column:span 5}.project-card:not(.featured){grid-column:span 2}.project-card:not(.featured) .card-name{font-size:1.2rem}}
+@media(min-width:961px) and (max-width:1249px){.project-card:nth-last-child(-n+2){grid-column:span 6}}
+@media(max-width:960px) and (min-width:691px){.project-card:last-child{grid-column:span 12}}
+@media(max-width:690px){.project-card:last-child{grid-column:span 2}}
+.to-ai{display:none}
+.focus-title{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:960px){.to-ai{display:inline-flex;margin-left:auto;border-color:#5c4c29;color:var(--yellow)}.assistant{scroll-margin-top:77px}}
+@media(max-width:690px){.top{position:sticky;top:0;z-index:4}.main{scroll-margin-top:73px}}
+.weekly-badge{display:inline-block;align-self:flex-start;color:#fbe060;border:1px solid #5a4c29;background:#282315;border-radius:7px;padding:2px 7px;font-size:.82rem;line-height:1.45;font-weight:650;overflow-wrap:anywhere}.weekly-box{border-left:3px solid #d9bd54}.weekly-box h3{margin:0}.weekly-box dl{margin:.6rem 0}.weekly-box dd{margin:0 0 .5rem}.weekly-box dt{color:var(--muted);font-size:.85rem}.weekly-footer{color:var(--muted);font-size:.82rem;margin:.65rem 0 0}.weekly-footer a{color:var(--yellow)}
+.intro{padding:0!important}.intro>#message{margin:3px 0 0!important;min-height:0;font-size:.78rem}.intro .overview-head,.intro .focus{display:none!important}.dayhead{display:flex;justify-content:space-between;align-items:end;padding:26px 0 17px;gap:12px}.dayhead h1{margin:0;font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.06em;line-height:1.1}.dayhead p{margin:.35rem 0 0}.daycap{color:#fbe060;font-size:.78rem;font-weight:750}.daymuted,.dayage{color:#aeb4c1}.dayhead .daymuted,.startPicker{font-size:.86rem}.startPicker{white-space:nowrap}.startPicker time{color:var(--yellow);font-weight:800}.startPicker input{font:inherit;background:#1b1d23;border:1px solid #343641;border-radius:8px;padding:6px;color:#f5f5f5}.daylayout{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:19px;align-items:start}.daytimeline,.dayprogress{min-width:0}.dayslot,.dayprogress{background:#15171c;border:1px solid #2d3039;border-radius:13px}.dayslot{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:13px;margin-bottom:9px}.dayslot.now{border-color:#d7ba52;box-shadow:inset 3px 0 #fbe060}.dayslot.ticked{opacity:.76}.daywhen{display:grid;align-content:start;gap:4px;font-variant-numeric:tabular-nums;font-size:.8rem}.dayindex{color:#fbe060;font-weight:800;font-size:.95rem}.daytask{min-width:0}.dayline{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.daytitle{padding:0!important;margin:3px 0!important;border:0!important;background:none!important;color:#f6f7f9!important;font-size:1.1rem!important;display:block;text-align:left}.daytitle:hover{text-decoration:underline}.daytask p,.dayprogress-more p{margin:3px 0 9px;font-size:.88rem;overflow-wrap:anywhere}.dayactions{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.dayactions button,.dayprogress-more button{font-size:.77rem;padding:4px 9px;min-height:30px}.dayactions .daystart{background:#fbe060;border-color:#fbe060;color:#171405;font-weight:800}.dayactions .daystart:disabled{opacity:.45}.daytimer{color:#fbe060;font-variant-numeric:tabular-nums;font-size:.8rem}.dayprogress{padding:11px 12px}.dayprogress h2{margin:0;font-size:1.15rem}.dayprogress small{font-size:.74rem}.dayprogress-row{border-top:1px solid #2b2e38;margin-top:8px}.dayprogress-row summary{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:7px;row-gap:1px;padding:6px 0;font-size:.86rem;list-style:none}.dayprogress-row summary strong:before{content:'›';padding-right:5px;color:#fbe060}.dayprogress-row[open] summary strong:before{content:'⌄'}.dayage{font-size:.73rem}.weekstatus{color:#e9d997;border:1px solid #51482e;background:#252117;border-radius:6px;padding:1px 5px;font-size:.68rem;white-space:nowrap;justify-self:start}.dayprogress-more{padding:1px 4px 6px}.dayprogress-more small{display:block;margin-bottom:6px}.dayrule{font-size:.75rem;line-height:1.5;color:#aaaebc;margin:7px 2px 0}.room-mode .intro>#message{margin:5px 0!important}
+@media(max-width:800px){.daylayout{grid-template-columns:minmax(0,1fr);gap:13px}.dayhead{padding-top:17px}.dayslot{grid-template-columns:73px minmax(0,1fr);padding:10px;gap:8px}.daywhen{font-size:.72rem}.startPicker input{max-width:111px}.dayactions button{min-height:36px}.dayprogress-row summary{min-height:43px}.daytask p{font-size:.84rem}}
+.prog-preview{grid-column:1/-1;font-size:.76rem;color:#d1d4dc;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.dayprogress-row[open] .prog-preview{display:none}.day-source.button{font-size:.77rem;padding:4px 9px;min-height:30px;margin-top:.35rem}
+
+.unified-list{display:grid;gap:10px}
+.work-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:13px 16px;margin:0;background:#15171c;border:1px solid #2d3039;border-radius:13px;min-width:0}
+.work-row.now{border-color:#d7ba52;box-shadow:inset 3px 0 #fbe060}
+.work-row .daywhen{padding-top:4px;gap:5px}
+.work-unplanned{font-size:.80rem;color:var(--muted)}
+.work-top,.work-footer{display:flex;justify-content:space-between;align-items:center;gap:7px 14px;flex-wrap:wrap}
+.work-title,.work-top .daytitle{font-size:1.1rem;line-height:1.3;margin:0!important;min-height:0!important}
+.work-chips{gap:5px}
+.work-notes{margin:7px 0;display:grid;gap:4px}
+.work-notes p{display:grid;grid-template-columns:76px minmax(0,1fr);margin:0;font-size:.875rem;line-height:1.52}
+.work-notes strong{color:var(--muted);font-weight:650}
+.work-next span{color:#ffe493}
+.work-meta{gap:4px 8px}
+.work-meta .day-source{min-height:32px;margin:0}
+@media(max-width:600px){.work-row{grid-template-columns:minmax(0,1fr);gap:7px;padding:12px}.work-row .daywhen{display:flex;align-items:center;gap:8px;padding:0}.work-notes p{grid-template-columns:66px minmax(0,1fr)}.work-footer{align-items:flex-start}.work-meta .day-source{min-height:37px}}
+.work-row{position:relative;isolation:isolate}.work-card-link::after{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;cursor:pointer}.work-row:hover{border-color:#8d7840}.work-card-link:focus-visible{outline:none}.work-card-link:focus-visible::after{outline:2px solid var(--yellow);outline-offset:3px}.work-row button{position:relative;z-index:2}.work-detail{min-height:29px;font-size:.76rem;padding:3px 8px}
+ .slot-help{color:var(--muted);font-size:.875rem;margin-top:.38rem}.slot-pool{margin-top:1rem;padding:8px;border:1px solid transparent;border-radius:14px}.slot-pool-head{font-size:1rem;margin:.2rem 0}.slot-empty{min-height:64px;align-items:center;border-style:dashed;background:#111317}.slot-empty .dayindex{width:max-content}.drop-active{border-color:var(--yellow)!important;background:#28251a!important}.work-dragging{opacity:.55}.work-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.work-controls select{position:relative;z-index:2;color:var(--text);background:#1c1f26;border:1px solid var(--edge);border-radius:9px;min-height:40px;padding:0 8px;font-size:.875rem}.work-controls select:disabled{opacity:.55}.work-controls .work-remove{color:#eac1ba}.work-controls .work-remove:hover{border-color:#ffaea5;color:#ffaea5}.removed-projects{margin-top:14px;color:var(--muted)}.removed-projects summary{cursor:pointer}.removed-projects>.line{padding:.4rem 0}
+/* The shared dashboard uses two quiet lanes and one level of actions. */
+#main .dayhead{max-width:1260px;margin:0 auto 18px;padding:12px 0 18px;border-bottom:1px solid #282a31;align-items:center}
+#main .dayhead h1{font-size:clamp(1.8rem,3.4vw,2.45rem);letter-spacing:-.055em}
+#main .dayhead .daymuted{font-size:.875rem;margin-top:.55rem}
+#main .startPicker{padding:7px 11px;min-height:0;background:#15171c}
+.project-board{max-width:1260px;margin:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.project-board .board-lane{gap:10px;min-width:0;padding:0;margin:0;border:none;align-content:start}
+.board-lane-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 2px 8px}
+.board-lane-head h2{font-size:1.125rem;font-weight:780;letter-spacing:-.025em}
+.board-count{font-size:.875rem;color:#c4c7d0;font-variant-numeric:tabular-nums}
+.project-board .work-row{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0;padding:15px 16px;margin:0;border:1px solid #30323b;border-radius:14px;background:#17191f;box-shadow:none}
+.project-board .work-row.now{border-color:#75673a;box-shadow:inset 3px 0 #fbe060;background:#1c1b17}
+.project-board .work-row:hover{border-color:#8d7840}
+.project-board .slot-empty{display:flex;align-items:center;gap:.9rem;min-height:56px;border-style:dashed;background:#111217}
+.project-board .slot-empty:hover{border-color:#555361}
+.board-card-rail{display:flex;align-items:center;gap:7px;min-height:18px;color:#bfc2cd;font-size:.875rem;font-variant-numeric:tabular-nums}
+.board-card-rail .dayindex,.slot-empty .dayindex{font-size:.875rem}
+.board-dot{color:#858997}
+.board-card-head,.board-card-title,.board-card-footer,.board-actions{display:flex;align-items:center;gap:8px}
+.board-card-head,.board-card-footer{justify-content:space-between}
+.board-card-title{flex-wrap:wrap;min-width:0;gap:6px 10px}
+.board-card-title .work-title{font-size:1.125rem;line-height:1.34;font-weight:800;overflow-wrap:anywhere;letter-spacing:-.035em}
+.board-status{color:#c7c9d1;display:inline-block;font-size:.875rem;font-weight:560;border:1px solid #3a3a44;background:#22242a;border-radius:99px;padding:1px 8px;line-height:1.5;overflow-wrap:anywhere}
+.project-board .board-menu{color:#e8e9ef;background:transparent;min-height:34px;width:38px;flex:none;font-size:1.32rem;padding:0 0 3px;line-height:1;border-color:transparent;border-radius:8px}
+.project-board .board-menu:hover{color:#fbe060;background:#ffffff0b;border-color:#666351}
+.board-next{font-size:1rem;line-height:1.55;color:#f1f1f4;overflow-wrap:anywhere}
+.board-next strong{color:#f6d974;font-weight:700;font-size:.875rem;margin-right:9px;white-space:nowrap}
+.board-card-footer{flex-wrap:wrap;align-items:flex-start;gap:7px;border-top:1px solid #ffffff10;padding-top:8px}
+.board-card-footer:has(.board-progress[open]) .board-progress{flex-basis:100%}
+.board-progress{position:relative;z-index:2;min-width:0;color:#c4c7d0}
+.board-progress summary{min-height:32px;display:flex;gap:7px;align-items:center;font-size:.875rem;cursor:pointer;width:max-content;max-width:100%;list-style:none}
+.board-progress summary::-webkit-details-marker{display:none}
+.board-progress summary::before{content:'';width:6px;height:6px;border-right:1.5px solid #afadb8;border-bottom:1.5px solid #afadb8;transform:rotate(-45deg);margin-right:3px}
+.board-progress[open] summary::before{transform:rotate(45deg)}
+.board-progress p{font-size:.95rem;line-height:1.58;margin:.35rem 0;overflow-wrap:anywhere}
+.board-progress .dayage{font-size:.8125rem;color:#aeb1bc}
+.board-actions{justify-content:flex-end;align-self:flex-start;margin-left:auto;flex-wrap:wrap;min-width:0}
+.board-actions button{min-height:34px;padding:4px 10px;border-radius:8px}
+.board-actions .board-secondary{background:transparent}
+.project-board .drop-active{border-color:#fbe060!important;background:#302916!important;outline:2px solid #fbe060;outline-offset:1px}
+.board-dialog{width:min(440px,calc(100% - 30px));padding:20px;border:1px solid #494957;border-radius:16px;background:#191b21;color:var(--text)}
+.board-dialog::backdrop{background:#090a0bc7}
+.board-dialog h2{font-size:1.18rem}
+.board-dialog .board-field{display:grid;gap:6px;margin:18px 0;font-size:.95rem}
+.board-dialog .slot-select{color:var(--text);background:#242730;border:1px solid #444750;border-radius:8px;padding:8px;min-height:42px}
+.board-menu-actions{display:flex;gap:8px;flex-wrap:wrap}
+.board-menu-actions .work-remove{color:#ffb5aa}
+#main>.dayrule,#main>.removed-projects{max-width:1260px;margin-left:auto;margin-right:auto}
+@media(max-width:850px){.project-board{grid-template-columns:minmax(0,1fr);gap:18px}#main .dayhead{margin-bottom:12px}}
+@media(max-width:480px){#main .dayhead{display:block}#main .startPicker{margin-top:10px;width:max-content}.project-board .work-row{padding:13px 12px}.board-card-title .work-title{font-size:1.0625rem}.board-next{font-size:.9375rem}.board-actions button,.project-board .board-menu{min-height:40px}.board-progress summary{min-height:36px}}
+
+
+/* One board style for every project; blue marks the current position, not a category. */
+#main .dayhead{align-items:flex-start;padding:10px 0 18px}
+.board-stats{display:flex;flex-wrap:wrap;gap:8px 15px;margin-top:10px;color:#aeb9c9}
+.board-stat{display:flex;align-items:center;gap:6px;font-size:.875rem}
+.board-stat+.board-stat{border-left:1px solid #3a4351;padding-left:15px}
+.board-stat strong{font-size:.9375rem;color:#e9eef6}
+.project-board .board-lane-head h2{font-size:1.16rem}
+.project-board .work-row.board-card{display:block;padding:0;background:#181f2b;border:1px solid #333e50;border-radius:13px;overflow:hidden}
+.project-board .work-row.board-card:hover,.project-board .work-row.board-card:focus-within{border-color:#667b99}
+.project-board .work-row.board-card.now{border-color:#7699c6;background:#181f2b;box-shadow:inset 3px 0 #98b8e4}
+.project-board .board-card .board-card-head{align-items:flex-start;padding:15px 14px 5px 16px;gap:10px;min-height:0}
+.project-board .board-identity{min-width:0}
+.project-board .board-card-title{gap:3px 10px}
+.project-board .board-card-title .work-title{font-size:1.2rem;color:#f4f7fc;line-height:1.3}
+.project-board .board-status{font-size:.8125rem;color:#bac6d7;background:none;border:0;padding:0}
+.project-board .board-card-rail{flex:1 0 100%;font-size:.875rem;color:#b6c2d4}
+.project-board .board-card-rail .dayindex,.project-board .slot-empty .dayindex{color:#c4d7f1}
+.project-board .board-menu{color:#d5dfed;font-size:1.325rem}
+.project-board .board-menu:hover{color:#c4d7f1;border-color:#7186a5}
+.project-board .board-card-body{padding:5px 16px 10px}
+.project-board .board-next{color:#f0f4fa;font-size:1rem;margin-bottom:9px}
+.project-board .board-next strong{font-size:.875rem;color:#c3ccda}
+.project-board .board-progress summary{color:#c3ccda}
+.project-board .board-actions .daystart{background:#b6d1f5;border-color:#b6d1f5;color:#13253e}
+.project-board .board-actions .daystart:hover{background:#d7e7fd;color:#13253e}
+.project-board .slot-empty{background:#151b25;border-color:#3b475e}
+.project-board .drop-active{border-color:#b6d1f5!important;background:#222e40!important}
+.project-board .work-card-link:focus-visible::after{outline-color:#b6d1f5;outline-offset:-3px}
+@media(max-width:480px){.board-stats{gap:6px 8px}.board-stat+.board-stat{padding-left:8px}.project-board .board-card .board-card-head{padding:12px 10px 5px 13px}.project-board .board-card-body{padding:3px 13px 9px}.project-board .board-card-title .work-title{font-size:1.1rem}}
+
+/* Color alternates by position, independently of project identity. */
+.project-board .board-card[data-band="odd"]{background:#1a2537;border-color:#3b516d}
+.project-board .board-card[data-band="even"]{background:#2a2338;border-color:#514463}
+.project-board .board-card[data-band].now{border-color:#a9c6eb;box-shadow:inset 3px 0 #a9c6eb}
+.project-board .board-card[data-band]:hover,.project-board .board-card[data-band]:focus-within{border-color:#9aaac3}
+.project-board .slot-empty[data-band="odd"]{background:#151c29;border-color:#3b516d}
+.project-board .slot-empty[data-band="even"]{background:#211b2c;border-color:#514463}
+
+
+
+/* Quiet, high-contrast list. Color follows position, never project type. */
+body:has(.project-board){--desk-ink:#f7f9ff;--desk-muted:#c9d5ea;--desk-yellow:#ffe06a;--desk-orange:#ffd1a7;--desk-pink:#ffd2e1;--desk-line:#34445f;background:#0b1528;color:var(--desk-ink)}
+body:has(.project-board) .top{background:#0f192c;border-color:#293954}
+body:has(.project-board) .brand .mark{color:#172137;background:var(--desk-yellow)}
+body:has(.project-board) .top .date,body:has(.project-board) .top .private{color:var(--desk-muted)}
+#main:has(.project-board) .dayhead,#main>.dayrule,#main>.removed-projects,.project-board{width:100%;max-width:980px;margin-inline:auto}
+#main:has(.project-board) .dayhead{align-items:end;padding:20px 0 16px;margin-bottom:16px;border-color:var(--desk-line)}
+#main .dayhead h1{font-size:clamp(1.85rem,3.7vw,2.45rem);letter-spacing:-.045em;color:var(--desk-ink,#fff);font-weight:800}
+.board-stats{gap:8px 15px}
+.board-stat,.board-stat+.board-stat{gap:6px;color:var(--desk-muted)}
+.board-stat+.board-stat{border-color:var(--desk-line)}
+.board-stat strong{color:var(--desk-ink)}
+#main:has(.project-board) .startPicker{border:0;background:none;box-shadow:none;padding:0}
+#main:has(.project-board) .startPicker .daymuted{color:var(--desk-muted)}
+#main:has(.project-board) .startPicker time{color:var(--desk-orange);font-size:1rem}
+.project-board{display:block}
+.project-board .board-lane{gap:14px}
+.project-board .board-card[data-band="odd"]{--surface:#182a48;--stroke:#3e5273;--accent:var(--desk-yellow);--secondary:#c9d5ea;background:var(--surface);border-color:var(--stroke)}
+.project-board .board-card[data-band="even"]{--surface:#F1EFEA;--stroke:#C6C4BD;--accent:#6B471F;--secondary:#46556B;background:var(--surface);border-color:var(--stroke)}
+.project-board .work-row.board-card{display:block;overflow:visible;border:1px solid var(--stroke);border-radius:12px;background:var(--surface);padding:0;box-shadow:none;min-width:0}
+.project-board .board-card[data-band].now{background:var(--surface);border-color:#b49a5c;box-shadow:none}
+.project-board .board-card[data-band]:is(:hover,:focus-within){border-color:#a4b5d0}
+.project-board .board-card>.work-card-link{position:absolute;inset:0;border-radius:inherit}
+.project-board .work-card-link:focus-visible::after{outline-color:var(--accent);outline-offset:-4px}
+.project-board .board-card .board-card-head{padding:14px 16px 0;min-width:0;min-height:0}
+.project-board .board-identity{display:flex;align-items:center;gap:8px 13px;flex-wrap:wrap;min-width:0;padding-right:36px}
+.priority-rank{display:flex;align-items:center;gap:7px}
+.priority-number{display:inline-flex;background:var(--desk-yellow);color:#2c2514;padding:3px 8px;border-radius:5px;font-size:.875rem;font-weight:850;font-variant-numeric:tabular-nums}
+.priority-grip{font-size:1.15rem;line-height:1;color:var(--secondary)}
+.project-board .board-card-title{gap:5px 10px;align-items:baseline}
+.project-board .board-card-title .work-title{font-size:clamp(1.125rem,2vw,1.28rem);line-height:1.3;letter-spacing:-.025em;color:var(--desk-ink);word-break:keep-all;overflow-wrap:anywhere}
+.project-board .board-status{color:var(--secondary);font-size:.875rem;font-weight:650;background:none;border:0;padding:0}
+.project-board .board-status:is([data-state="running"],[data-state="skipped"]){color:var(--desk-orange)}
+.project-board .board-status[data-state="done"]{color:var(--desk-pink)}
+.project-board .board-menu{position:absolute;top:9px;right:10px;width:37px;min-height:36px;color:var(--desk-ink);border:1px solid transparent;background:none}
+.project-board .board-menu:hover{color:var(--accent);background:#08132755;border-color:#ffffff66}
+.project-board .board-card-body{padding:9px 16px 10px}
+.project-board .board-next{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:10px;margin:0 0 6px;background:none;color:var(--desk-ink);font-size:1.0625rem;line-height:1.6;word-break:keep-all}
+.project-board .board-next strong{color:var(--accent);font-size:.875rem;margin:0}
+.project-board .board-card-footer{border-top:0;align-items:center;padding:0;gap:6px}
+.project-board .board-progress,.project-board .board-progress summary,.project-board .board-progress .dayage{color:var(--secondary)}
+.project-board .board-progress summary::before{border-color:var(--secondary)}
+.project-board .board-actions button{min-height:34px;border-color:#ffffff55;background:#08132630;color:var(--desk-ink);font-weight:680;font-size:.875rem}
+.project-board .board-actions .daystart{background:#08132635;color:var(--accent);border-color:#ffffff55}
+.project-board .board-card.now .daystart,.project-board .board-actions .daystart:hover{background:var(--desk-yellow);color:#1b2230;border-color:var(--desk-yellow)}
+.project-board .board-actions .board-secondary:hover{color:var(--desk-pink);border-color:var(--desk-pink)}
+.project-board .board-actions .daytimer{color:var(--desk-orange);background:#392d36;border-color:#b78172}
+.project-board .board-card.work-dragging{opacity:.55}
+.project-board .board-card:is(.drop-before,.drop-after)::before{content:'';position:absolute;z-index:4;left:0;right:0;height:3px;border-radius:4px;background:var(--desk-orange);pointer-events:none}
+.project-board .board-card.drop-before::before{top:-9px}
+.project-board .board-card.drop-after::before{bottom:-9px}
+body:has(.project-board) #main>.dayrule{color:var(--desk-muted)}
+body:has(.project-board) .board-dialog{background:#14233b;border-color:#465a7b}
+body:has(.project-board) .board-dialog .slot-select{background:#1c2d49;border-color:#4f6488}
+@media(max-width:600px){
+ #main:has(.project-board) .dayhead{padding:10px 0 14px;margin-bottom:13px}
+ .project-board .board-card .board-card-head{padding:13px 12px 0}
+ .project-board .board-identity{gap:7px 10px}
+ .project-board .board-card-body{padding:6px 12px 10px}
+ .project-board .board-next{grid-template-columns:minmax(0,1fr);gap:1px;font-size:1rem}
+ .project-board .board-actions button,.project-board .board-menu{min-height:40px}
+}
+
+/* Light Stone cards retain dark text and constant yellow rank badges. */
+.project-board .board-card[data-band="even"] :is(.board-card-title .work-title,.board-next,.board-menu){color:#19273D}
+.project-board .board-card[data-band="even"] .board-actions button{color:#233249;background:#FAF8F3;border-color:#929398}
+.project-board .board-card[data-band="even"] .board-actions .daystart{color:#66431C;background:#FAF8F3;border-color:#A69986}
+.project-board .board-card[data-band="even"] .board-actions .board-secondary:hover{color:#233249;background:#E4E0D7;border-color:#737A84}
+.project-board .board-card[data-band="even"].now .daystart,.project-board .board-card[data-band="even"] .board-actions .daystart:hover{color:#252110;background:var(--desk-yellow);border-color:#937529}
+.project-board .board-card[data-band="even"] .board-menu:hover{color:#19273D;background:#E2DED4;border-color:#8B8E92}
+.project-board .board-card[data-band="even"] .board-status:is([data-state="running"],[data-state="skipped"]){color:#6B471F}
+.project-board .board-card[data-band="even"] .board-status[data-state="done"]{color:#365647}
+.project-board .board-card[data-band="even"] .board-actions .daytimer{color:#624319;background:#F9EBCF;border-color:#A3906C}
+.project-board .board-card[data-band="even"]>.work-card-link:focus-visible::after{outline-color:#293B56}
+
+/* Daily board visual hierarchy. Keep position colors and full-card links. */
+@font-face{font-family:"Workdesk Korean";src:url("./workdesk-heading.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+:root{font-family:"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif}
+body:has(.project-board){background:radial-gradient(ellipse at 15% -10%,#1c2e4b 0%,#0b1528 46rem)}
+#main:has(.project-board) .dayhead{align-items:center;gap:12px;border-bottom:0;padding:12px 0 3px;margin-bottom:18px}
+#main .dayhead h1,.project-board .board-card-title .work-title{font-family:"Workdesk Korean","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:700;letter-spacing:-.04em}
+#main .dayhead h1{font-size:clamp(1.55rem,3.2vw,2.25rem);line-height:1.28}
+.board-stats{display:flex;gap:.55rem 1rem;align-items:center;margin-top:10px}
+.board-stat,.board-stat+.board-stat{border:0;padding:0;gap:5px}
+.board-stat{font-size:.875rem;font-weight:550}
+.board-meter{display:flex;gap:4px;align-items:center;width:min(29vw,132px);height:16px;margin-right:2px}
+.board-meter i{min-width:0;flex:1;height:5px;border-radius:20px;background:#344964}
+.board-meter i.filled{background:var(--desk-yellow)}
+#main:has(.project-board) .startPicker{color:var(--desk-muted);display:flex;align-items:center;gap:7px;border:1px solid #3a4b68;background:#18253d;padding:7px 10px;border-radius:20px}
+#main:has(.project-board) .startPicker .daymuted{margin:0}
+#main:has(.project-board) .startPicker time{font-size:.9rem;color:#ffe2c8}
+.startPicker .icon{width:15px;height:15px;color:var(--desk-orange)}
+.project-board .board-lane{gap:12px}
+.project-board .work-row.board-card{border-radius:17px;box-shadow:0 8px 24px #030a181f;--cue-fill:#0e1b31;--status-fill:#223858;--line-soft:#e5edff2a;--start-fill:#ffdf6c;--start-ink:#282014}
+.project-board .work-row.board-card[data-band="even"]{--cue-fill:#e6e0d5;--status-fill:#e9e4db;--line-soft:#26384f2c;--start-fill:#ffe17d;--start-ink:#282014}
+.project-board .board-card[data-band].now{box-shadow:0 6px 26px #02081745,inset 3px 0 var(--desk-yellow)}
+.project-board .board-card .board-card-head{padding:14px 18px 0}
+.project-board .board-identity{gap:6px 16px;width:100%;padding-right:42px}
+.priority-number{border-radius:8px;padding:5px 8px;white-space:nowrap}
+.priority-grip{opacity:.8}
+.project-board .board-card-title{gap:5px 12px;min-width:0;align-items:center;flex:1}
+.project-board .board-card-title .work-title{font-size:clamp(1.14rem,2.3vw,1.4rem);line-height:1.28}
+.project-board .board-status{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:20px;background:var(--status-fill);line-height:1.4;white-space:normal}
+.project-board .board-status::before{content:"";width:.42rem;height:.42rem;border-radius:50%;background:currentColor;flex:none}
+.project-board .board-menu{top:10px;right:10px;border-radius:11px;font-size:1.28rem}
+.project-board .board-card-body{padding:10px 18px 10px}
+.project-board .board-next{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;background:var(--cue-fill);margin:0 0 7px;font-size:1.02rem;line-height:1.5;min-width:0}
+.project-board .board-next .icon{width:19px;height:19px;color:var(--accent)}
+.project-board .board-next strong{white-space:nowrap;min-width:max-content}
+.project-board .board-next > span:last-child{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.project-board .board-card-footer{gap:3px 12px}
+.project-board .board-progress summary{min-height:40px;gap:7px}
+.project-board .board-progress summary::before{display:none}
+.project-board .board-progress summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 3px 3px 1px}
+.project-board .board-progress[open] summary::after{transform:rotate(225deg);margin-bottom:-3px}
+.project-board .board-progress .icon{width:16px;height:16px}
+.project-board .board-progress[open] p{border-left:2px solid var(--line-soft);padding-left:10px}
+.project-board .board-progress .dayage{font-size:.8125rem}
+.project-board .board-actions button{min-height:38px;border-radius:9px;padding:4px 10px}
+.project-board .board-actions button .icon{width:16px;height:16px}
+.project-board .board-card .board-actions .daystart,.project-board .board-card[data-band="even"] .board-actions .daystart{background:var(--start-fill);color:var(--start-ink);border-color:#997f3a}
+.project-board .board-card .board-actions .daystart:not(:disabled):hover,.project-board .board-card[data-band="even"] .board-actions .daystart:not(:disabled):hover{background:#fff0ab;color:#282014;border-color:#997f3a}
+.project-board .board-card[data-band="even"] :is(button,summary):focus-visible{outline-color:#263a5b}
+@media(max-width:600px){
+ #main:has(.project-board) .dayhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:12px;padding:6px 0 0}
+ #main:has(.project-board) .startPicker{margin:0}
+ .project-board .board-card .board-card-head{padding:12px 12px 0}
+ .project-board .board-identity{gap:7px 10px;align-items:flex-start;padding-right:36px}
+ .project-board .board-card-title{align-content:flex-start}
+ .project-board .board-card-body{padding:8px 12px 8px}
+ .project-board .board-next{display:grid;grid-template-columns:17px minmax(0,1fr);gap:1px 7px;padding:7px 8px;font-size:1rem}
+ .project-board .board-next > span:last-child{grid-column:2}
+ .project-board .board-next .icon{width:17px;height:17px}
+ .project-board .board-menu{top:7px;right:6px;min-height:42px}
+ .project-board .board-actions button,.project-board .board-progress summary{min-height:42px}
+}
+@media(max-width:375px){.project-board .board-actions button{padding-inline:7px}.project-board .board-actions{gap:4px}.project-board .board-card-footer{column-gap:6px}}
+</style></head><body><header class="top"><div class="shell line"><button type="button" class="brand" id="brand"><span class="mark" aria-hidden="true">▦</span>프로젝트 작업실</button><div class="row"><button type="button" class="mobile" id="menu" aria-controls="side" aria-expanded="false">프로젝트 목록</button><span class="date" id="todayDate"></span><span class="private">나만 보기</span></div></div></header>
+<div class="shell" id="shell"><section class="intro">
+<div class="focus" id="focus" hidden></div><div id="message" class="message" aria-live="polite"></div></section>
+<div class="workspace" id="workspace" hidden><nav class="side" id="side" aria-label="프로젝트 목록"></nav><main class="main" id="main" tabindex="-1"></main><aside class="assistant" aria-label="AI 작업 창" id="ai" tabindex="-1"></aside></div></div>
+<dialog class="overlay" id="dialog"><form id="form"><h2 id="editTitle">업무 편집</h2><div id="fields"></div><div id="error" class="message msgerr" aria-live="polite"></div><div class="buttons"><button id="close" type="button">취소</button><button class="primary" id="save" type="submit">저장</button></div></form></dialog>
+<dialog id="cardMenu" class="board-dialog" aria-labelledby="cardMenuTitle"><div class="line"><h2 id="cardMenuTitle">카드 메뉴</h2><button id="cardMenuClose" type="button">닫기</button></div><div id="cardMenuBody"></div></dialog><style>[hidden]{display:none!important}body{background:#0b1528}.connect{max-width:48rem;margin:8vh auto;padding:clamp(1rem,4vw,2rem);border:1px solid #465a7b;border-radius:18px;background:#182a48;color:#f7f9ff}.connect h1{font-size:clamp(1.65rem,5vw,2.5rem);margin:0 0 .7rem}.connect p{margin:0 0 1rem}.connect .minor{color:#c9d5ea}.connect a{font-size:.95rem}.connect .buttons{display:flex;align-items:center;gap:1rem}</style><section class="connect shell" id="connect"><h1>프로젝트 작업실</h1><p>업무 목록과 메모는 비공개예요. 본인 확인 후 작업실을 연결하세요.</p><div class="buttons"><button class="primary" id="connectButton" type="button">비공개 작업실 연결</button><a href="https://workdesk-daily.salty-puppy-5873.chatgpt.site/" target="_blank" rel="noopener">기존 작업실 열기</a></div><p class="minor" id="connectStatus" role="status"></p></section><div class="shell" hidden id="disconnectWrap"><button id="disconnect" type="button">연결 해제</button></div><script>'use strict';
+const privateOrigin='https://workdesk-daily.salty-puppy-5873.chatgpt.site';
+const byId=id=>document.getElementById(id), setStatus=message=>{byId('connectStatus').textContent=message;};
+let popup=null, port=null, rpcId=0, linked=false, started=false, monitor=0;
+const pending=new Map();
+function clearPending(){for(const entry of pending.values()){clearTimeout(entry.timer);entry.reject(new Error('작업실 연결이 끊겼습니다.'));}pending.clear();}
+function showPrivateGate(message){if(port)port.close();port=null;clearPending();linked=false;clearInterval(monitor);byId('workspace').hidden=true;byId('main').replaceChildren();byId('side').replaceChildren();byId('ai').replaceChildren();byId('focus').replaceChildren();byId('message').textContent='';byId('connect').hidden=false;byId('disconnectWrap').hidden=true;setStatus(message);}
+function rpcFetch(path,options={}){
+ if(!linked||!port)return Promise.reject(new Error('작업실을 다시 연결해 주세요.'));
+ return new Promise((resolve,reject)=>{
+  const id=++rpcId;const timer=setTimeout(()=>{pending.delete(id);reject(new Error('저장소 응답이 늦어요.'));},12000);
+  pending.set(id,{resolve,reject,timer});
+  port.postMessage({id,path,method:options.method||'GET',body:options.body});
+ });
+}
+window.addEventListener('message',event=>{
+ if(event.origin!==privateOrigin||event.source!==popup||event.data?.type!=='workdesk-ready'||started||port)return;
+ const channel=new MessageChannel();port=channel.port1;
+ port.onmessage=async({data:m})=>{
+  if(m?.type==='connected'&&!linked){
+   linked=true;
+   try{
+    const response=await rpcFetch('/api/github-bootstrap');const data=await response.json();
+    if(!response.ok||!Array.isArray(data.projects)||!Array.isArray(data.feed?.rows))throw new Error('비공개 데이터를 읽지 못했습니다.');
+    started=true;byId('connect').hidden=true;byId('workspace').hidden=false;byId('disconnectWrap').hidden=false;
+    runWorkdesk(data,rpcFetch);
+   }catch{showPrivateGate('연결하지 못했어요. 기존 작업실에서 로그인한 뒤 다시 연결해 주세요.');}
+   return;
+  }
+  const entry=pending.get(m?.id);if(!entry)return;
+  pending.delete(m.id);clearTimeout(entry.timer);
+  entry.resolve(new Response(JSON.stringify(m.body),{status:m.status,headers:{'Content-Type':'application/json'}}));
+ };
+ popup.postMessage({type:'workdesk-connect'},privateOrigin,[channel.port2]);
+});
+byId('connectButton').onclick=()=>{
+ if(started){location.reload();return;}
+ if(popup&&!popup.closed){popup.focus();return;}
+ popup=window.open(privateOrigin+'/github-connect','workdeskPrivateConnection','popup,width=460,height=420');
+ if(!popup){setStatus('팝업이 차단됐어요. 브라우저에서 팝업을 허용한 뒤 연결해 주세요.');return;}
+ setStatus('새 창에서 로그인한 뒤 ‘작업실 연결’을 누르고 이 탭으로 돌아와 주세요.');
+ clearInterval(monitor);monitor=setInterval(()=>{if(popup?.closed){popup=null;showPrivateGate('연결 창이 닫혔어요. 다시 연결하면 업무를 이어갈 수 있어요.');}},1500);
+};
+byId('disconnect').onclick=()=>{if(popup&&!popup.closed)popup.close();showPrivateGate('연결을 해제했어요.');location.reload();};
+function runWorkdesk(connected,fetch){
+
+const projects=connected.projects, rooms=connected.rooms, weekly=connected.weekly, delta=connected.delta, statuses=['확인 필요','진행 중','대기','보류','검토 예정','완료'];
+const $=id=>document.getElementById(id);
+const E=(tag,cl,txt)=>{const e=document.createElement(tag);if(cl)e.className=cl;if(txt!==undefined)e.textContent=txt;return e};
+function b(name,run,cls){const x=E('button',cls,name);x.type='button';x.onclick=run;return x}
+function link(name,url,cls){const x=E('a',cls,name);x.href=url;x.target='_blank';x.rel='noopener noreferrer';return x}
+const kday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const pfind=key=>projects.find(p=>p[0]===key);
+const rfind=(p,k)=>rooms[p].find(r=>r[0]===k);
+let pkey=null,rkey=null,ready=false,busy=false,rev=0,editing=null,navOpen=new Set(['chart']);
+try{const [p,r]=decodeURIComponent(location.hash.slice(1)).split('/');if(rooms[p]&&rfind(p,r)){pkey=p;rkey=r;navOpen.add(p)}}catch{}
+const seed=()=>({tasks:projects.flatMap(p=>p[6].map(t=>({project:p[0],id:t[0],group:t[1],title:t[2],status:t[3],owner:t[4],next:t[5],last:t[6],due:''}))),goals:{},today:{date:'2000-01-01',ids:[]},notes:{}});
+function upgrade23(s){
+ if(s.notes?.['review-dec-release'])return s;
+ const x=structuredClone(s);(x.notes??={})['review-dec-release']='2026-12-23';
+ for(const t of x.tasks)for(const [k,[before,after]] of Object.entries(delta[t.id]||{}))if(t[k]===before)t[k]=after;
+ for(const t of seed().tasks.filter(t=>['joan','mex'].includes(t.project)))if(!x.tasks.some(v=>v.id===t.id))x.tasks.push(t);
+ return x;
+}
+let state=seed();const noteKey=()=>pkey+'-'+rkey;
+const pins=()=>state.today.date===kday()?state.today.ids:[];
+const roomOf=t=>rooms[t.project].find(r=>r[2].includes(t.id)||t.group===r[1])||rooms[t.project][0];
+function msg(m,bad=false){$('message').textContent=m;$('message').classList.toggle('msgerr',bad)}
+async function load(){
+ try{const res=await fetch('/api/workspace',{cache:'no-store'});const x=await res.json();if(!res.ok)throw Error(x.error);state=upgrade23(x.state??seed());rev=x.rev;ready=true;msg('클라우드 연결됨')}
+ catch(e){msg('저장소를 불러오지 못했습니다. 기본 내용만 표시합니다. '+e.message,true)}
+ render();
+}
+async function change(mut,repaint=true){
+ if(!ready||busy)throw Error('잠시 후 다시 시도하세요.');
+ const draft=structuredClone(state);mut(draft);busy=true;
+ try{
+  const res=await fetch('/api/workspace',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({state:draft,rev})});
+  const data=await res.json();if(!res.ok)throw Error(data.error);state=draft;rev=data.rev;if(repaint)render();msg('클라우드에 저장했습니다.');
+ }catch(e){msg(e.message,true);throw e}finally{busy=false}
+}
+const glyphs={
+ chart:'<path d="M3 3v17h18M6 15l4-4 4 2 6-7"/>',
+ music:'<path d="M8 17V6l12-3v11M8 17c0 1.4-1.3 2.5-3 2.5S2 18.4 2 17s1.3-2.5 3-2.5 3 1.1 3 2.5ZM20 14c0 1.4-1.3 2.5-3 2.5s-3-1.1-3-2.5 1.3-2.5 3-2.5 3 1.1 3 2.5Z"/>',
+ mall:'<path d="M4 7h16l1 14H3L4 7Zm5 2V6a3 3 0 0 1 6 0v3"/>',
+ naver:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/>',
+ google:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/>',
+ eunma:'<path d="M3 21h18M5 21V6l9-3v18m0-12h5v12M8 8h3m-3 4h3m-3 4h3"/>',
+ kmong:'<rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 8h18m-11 3-3 2.5 3 2.5m4-5 3 2.5-3 2.5"/>',
+ ai:'<path d="M4 5h16v12h-7l-5 4v-4H4V5Z"/><path d="M8 11h1m3 0h1m3 0h1"/>',
+ mex:'<path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/>',
+ creative:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 5 4-5 4Z"/>',
+ cafe:'<path d="M20 11c0 4-4 7-8 7H8l-4 3 1-5a6 6 0 0 1-2-5c0-4 4-7 9-7s8 3 8 7Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1"/>',
+ darak:'<path d="M3 21h18M4 9l8-5 8 5H4Zm2 2v7m6-7v7m6-7v7"/>',
+ study:'<path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c3 3 9 3 12 0v-6m4-2v7"/>',
+ cue:'<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="4"/><path d="M12 10v2h2"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ play:'<path d="m9 6 10 6-10 6z"/>',
+ check:'<path d="m5 12 4 4 10-9"/>',
+ home:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
+};
+function icon(id,cls=''){const e=E('span','icon '+cls);e.setAttribute('aria-hidden','true');e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(glyphs[id]||glyphs.naver)+'</svg>';return e}
+function unmenu(){ $('side').classList.remove('shown');$('menu').setAttribute('aria-expanded','false') }
+function home(scroll=true){pkey=null;rkey=null;history.replaceState(null,'',location.pathname||'/');unmenu();render();if(scroll){$('main').focus({preventScroll:true});document.documentElement.scrollTop=0;}}
+function select(p,r,scroll=true){pkey=p;rkey=r;navOpen.add(p);history.replaceState(null,'','#'+p+'/'+r);unmenu();render();if(scroll){$('main').focus({preventScroll:true});document.documentElement.scrollTop=0;}}
+function nav(){
+ const out=$('side'),bt=b('',()=>home(),'home');bt.append(icon('home'),E('span','','오늘 할 일'));out.replaceChildren(bt,E('h2','','프로젝트 목록'));
+ projects.filter(p=>frow(p[0])&&!hiddenProjects().includes(p[0])).forEach(p=>{
+  const d=E('details');d.open=navOpen.has(p[0]);d.addEventListener('toggle',()=>d.open?navOpen.add(p[0]):navOpen.delete(p[0]));
+  const s=E('summary');s.append(icon(p[0]),E('span','',p[1]),E('i'));d.append(s);
+  const ul=E('ul');rooms[p[0]].forEach(r=>{const li=E('li'), item=b(r[1],()=>select(p[0],r[0]));if(pkey===p[0]&&rkey===r[0])item.setAttribute('aria-current','true');li.append(item);ul.append(li)});d.append(ul);out.append(d);
+ });
+}
+let dailyFeed=connected.feed;
+async function refreshFeed(){if(document.hidden||pkey||busy)return;try{const r=await fetch('/api/daily-feed',{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.checkedAt>dailyFeed.checkedAt&&Array.isArray(v.rows)){dailyFeed=v;if(!pkey&&!busy)dayHome()}}catch{}}
+if(typeof setInterval==='function'){setInterval(refreshFeed,300000);}
+if(typeof window!=='undefined')window.addEventListener('focus',refreshFeed);
+const frow=k=>dailyFeed.rows.find(x=>x.key===k);
+const doneKey='daily-work-log';
+const kstVisitClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+let visitedAt=new Date();
+if(typeof window!=='undefined')window.addEventListener('pageshow',event=>{if(event.persisted){visitedAt=new Date();if(!pkey&&!busy)dayHome();}});
+const clockStamp=t=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(t));
+function age(t,now=Date.now()){const n=Math.max(0,Math.floor((now-Date.parse(t))/60000));return n<1?'방금':n<60?n+'분 전':n<1440?Math.floor(n/60)+'시간 '+n%60+'분 전':Math.floor(n/1440)+'일 '+Math.floor((n%1440)/60)+'시간 전'}
+function dailyLog(){let x;try{x=JSON.parse(state.notes?.[doneKey]||'{}')}catch{};return x?.day===kday()?x:{day:kday(),items:{},running:null}}
+const hhmm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function pickDay(day){
+ if(day==='2026-12-23') return [
+  {key:'creative',mins:60,label:'오늘 우선 · 강의부터 광고까지'},
+  {key:'chart',mins:30,label:'매일 · 리드 확인'},
+  {key:'eunma',mins:45,label:'시간 제한 · 마감과 면담 확인'}
+ ];
+ const wd=new Date(day+'T12:00:00+09:00').getUTCDay();
+ const daily=['mex','cafe','mall','naver','darak','mall','darak'];
+ return [
+  {key:'chart',mins:45,label:'매일 · 우선 업무'},
+  {key:wd===2||wd===4?'naver':'eunma',mins:wd===2||wd===4?45:60,label:'집중 · 여기까지만'},
+  {key:daily[wd],mins:30,label:'순환 · 밀린 일 챙기기'},
+ ];
+}
+const hiddenKey='workdesk-hidden-projects', priorityKey='workdesk-priority-order', slotsKey='workdesk-today-slots';
+function readNote(notes,key,fallback){try{return JSON.parse(notes?.[key]??'null')??fallback}catch{return fallback}}
+function hiddenProjects(s=state){const a=readNote(s.notes,hiddenKey,[]);return Array.isArray(a)?a.filter(k=>frow(k)):[]}
+function priorityOrder(s=state,day=kday()){
+ const saved=readNote(s.notes,priorityKey,null), legacy=readNote(s.notes,slotsKey,null), hidden=new Set(hiddenProjects(s));
+ const first=Array.isArray(saved)?saved:(legacy?.day===day&&Array.isArray(legacy.keys)?legacy.keys:pickDay(day).map(x=>x.key));
+ const remaining=dailyFeed.rows.slice().sort((a,b)=>b.at.localeCompare(a.at)).map(x=>x.key);
+ return [...new Set([...first,...remaining])].filter(k=>frow(k)&&!hidden.has(k));
+}
+function setOrder(s,keys){(s.notes??={})[priorityKey]=JSON.stringify(keys)}
+async function moveProject(key,dest){
+ if(!ready||busy||!Number.isInteger(dest))return;
+ const before=priorityOrder(), from=before.indexOf(key);
+ if(from<0||dest<0||dest>=before.length||from===dest)return;
+ try{await change(s=>{const a=priorityOrder(s);a.splice(a.indexOf(key),1);a.splice(dest,0,key);setOrder(s,a)});}catch{if(!pkey)dayHome()}
+}
+async function hideProject(row){
+ if(!confirm('‘'+row.title+'’ 카드를 작업실에서 삭제할까요? 원본 채팅과 업무 기록은 남고, 아래 삭제한 프로젝트에서 복원할 수 있습니다.'))return;
+ try{await change(s=>{
+   const keys=priorityOrder(s).filter(k=>k!==row.key);
+   (s.notes??={})[hiddenKey]=JSON.stringify([...new Set([...hiddenProjects(s),row.key])]);
+   setOrder(s,keys);
+   const l=dailyLog();if(l.running?.key===row.key){l.running=null;s.notes[doneKey]=JSON.stringify(l)}
+ });}catch{}
+}
+async function restoreProject(key){
+ try{await change(s=>{
+   const keys=priorityOrder(s);
+   (s.notes??={})[hiddenKey]=JSON.stringify(hiddenProjects(s).filter(k=>k!==key));
+   setOrder(s,[...keys.filter(k=>k!==key),key]);
+ });}catch{}
+}
+let draggedProject=null;
+function dropZone(node,target,index){
+ node.dataset.priority=String(index+1);
+ const bottom=ev=>{const r=node.getBoundingClientRect();return ev.clientY>r.top+r.height/2;};
+ const clear=()=>node.classList.remove('drop-before','drop-after');
+ node.addEventListener('dragover',ev=>{
+   if(!draggedProject||draggedProject===target||!ready||busy)return;
+   ev.preventDefault();ev.dataTransfer.dropEffect='move';
+   const after=bottom(ev);node.classList.toggle('drop-after',after);node.classList.toggle('drop-before',!after);
+ });
+ node.addEventListener('dragleave',ev=>{if(!node.contains(ev.relatedTarget))clear()});
+ node.addEventListener('drop',ev=>{
+   if(!draggedProject||draggedProject===target||!ready||busy)return;
+   ev.preventDefault();ev.stopPropagation();
+   const key=draggedProject,keys=priorityOrder(),from=keys.indexOf(key),to=keys.indexOf(target);
+   const after=bottom(ev),boundary=to+(after?1:0);
+   draggedProject=null;clearDropStyle();
+   if(from>=0&&to>=0)void moveProject(key,boundary-(from<boundary?1:0));
+ });
+}
+function clearDropStyle(){document.querySelectorAll('.drop-before,.drop-after,.work-dragging').forEach(n=>n.classList.remove('drop-before','drop-after','work-dragging'))}
+function dragSource(card,anchor,key){
+ card.draggable=anchor.draggable=ready;
+ card.addEventListener('dragstart',ev=>{
+   if(!ready||busy||ev.target.closest?.('button,select,label,summary,dialog')){ev.preventDefault();return;}
+   draggedProject=key;ev.dataTransfer.setData('text/plain',key);ev.dataTransfer.effectAllowed='move';card.classList.add('work-dragging');
+ });
+ card.addEventListener('dragend',()=>{draggedProject=null;clearDropStyle()});
+}
+function showRow(row){if(row.room)select(row.project||row.key,row.room);}
+function sourceLink(row){const l=E('a','work-card-link');l.href='codex://threads/'+row.sourceThread+'?hostId=local';l.setAttribute('aria-label',row.title+' 원본 채팅 열기');return l;}
+function appendClock(node,kind,value){
+ node.dataset.tick=kind;node.dataset.date=value;node.textContent=kind==='age'?age(value):left(value);return node;
+}
+function left(end){const n=Math.ceil((Number(end)-Date.now())/1000);return n<=0?'시간 끝 · 다음 업무로':Math.floor(n/60)+':'+String(n%60).padStart(2,'0')+' 남음'}
+function tickDay(){document.querySelectorAll('[data-tick]').forEach(e=>{e.textContent=e.dataset.tick==='age'?age(e.dataset.date):left(e.dataset.date)})}
+if(typeof setInterval==='function')setInterval(tickDay,1000);
+async function logUpdate(mut){try{await change(s=>{const l=dailyLog();mut(l);(s.notes??={})[doneKey]=JSON.stringify(l);})}catch{}}
+function showCardMenu(w,index,marked,running){
+ const panel=$('cardMenu'),stack=$('cardMenuBody'),label=E('label','board-field','우선순위 변경'), chooser=E('select','slot-select');
+ chooser.setAttribute('aria-label',w.title+' 우선순위 선택');chooser.disabled=!ready;
+ for(let i=0;i<priorityOrder().length;i++){const opt=E('option','',(i+1)+'순위');opt.value=String(i);chooser.append(opt)}
+ chooser.value=String(index);
+ chooser.addEventListener('change',()=>{panel.close();return moveProject(w.key,Number(chooser.value));});
+ label.append(chooser);stack.replaceChildren(label);
+ const panelActions=E('div','board-menu-actions');
+ if(w.room)panelActions.append(b('업무 상세',()=>{panel.close();showRow(w);}));
+ if(!marked){const skip=b('오늘 넘기기',()=>{panel.close();return logUpdate(a=>{a.items[w.key]='넘김';if(a.running?.key===w.key)a.running=null;});});skip.disabled=!ready;panelActions.append(skip);}
+ if(running){const stop=b('타이머 종료',()=>{panel.close();return logUpdate(a=>{a.running=null});});stop.disabled=!ready;panelActions.append(stop);}
+ const del=b('카드 삭제',()=>{panel.close();return hideProject(w);},'work-remove');del.disabled=!ready;del.setAttribute('aria-label',w.title+' 카드 삭제');
+ panelActions.append(del);stack.append(panelActions);$('cardMenuTitle').textContent=w.title;panel.showModal();
+}
+$('cardMenuClose').onclick=()=>$('cardMenu').close();
+function dayHome(){
+ const out=$('main'), l=dailyLog(), hidden=hiddenProjects(), keys=priorityOrder(), defaults=pickDay(kday());
+ const heading=E('div','dayhead'),copy=E('div');
+ copy.append(E('h1','','오늘 할 일과 진행 상황'));
+ const stats=E('div','board-stats'),done=keys.filter(key=>l.items?.[key]==='완료').length;
+ const meter=E('span','board-meter');
+ meter.setAttribute('aria-hidden','true');
+ for(let i=0;i<keys.length;i++)meter.append(E('i',i<done?'filled':''));
+ if(keys.length)stats.append(meter);
+ for(const [label,count] of [['전체',keys.length],['완료',done]]){const stat=E('span','board-stat');stat.append(E('span','',label),E('strong','num',String(count)));stats.append(stat);}
+ copy.append(stats);
+ const visitTime=kstVisitClock.format(visitedAt);
+ const access=E('div','startPicker'),stamp=E('time','num',visitTime);
+ stamp.dateTime=visitedAt.toISOString();access.append(icon('clock'),E('span','daymuted','접속 시각 '),stamp);heading.append(copy,access);
+ const board=E('div','project-board'),list=E('section','unified-list board-lane');
+ list.setAttribute('aria-label','업무 우선순위');
+ if(!keys.length)list.append(E('p','daymuted','표시할 프로젝트가 없습니다.'));
+ const promoted=l.running?.key||keys.find(key=>!l.items?.[key]);
+ for(const [index,key] of keys.entries()){
+   const w=frow(key),mins=defaults.find(t=>t.key===key)?.mins??30;
+   const running=l.running?.key===key,marked=l.items?.[key];
+   const card=E('article','work-row'+(promoted===key?' now':'')+(marked?' ticked':''));
+   card.classList.add('board-card');
+   card.dataset.band=index%2===0?'odd':'even';
+   const head=E('div','board-card-head'),identity=E('div','board-identity'),titleBox=E('div','board-card-title');
+   const rank=E('div','priority-rank'); 
+   const grip=E('span','priority-grip','⠿');grip.setAttribute('aria-hidden','true');
+   rank.append(grip,E('span','priority-number',(index+1)+'순위'));
+   identity.append(rank,titleBox);
+   const flag=E('span','board-status',marked||w.status); flag.dataset.state=marked==='완료'?'done':marked?'skipped':running?'running':'open';
+   titleBox.append(E('h3','work-title',w.title),flag);
+   const menu=b('⋯',()=>showCardMenu(w,index,marked,running),'board-menu');menu.setAttribute('aria-label',w.title+' 카드 메뉴');menu.setAttribute('aria-haspopup','dialog');menu.title='우선순위 변경 · 상세 · 삭제';
+   head.append(identity,menu);
+   const next=E('p','board-next');next.append(icon('cue'),E('strong','','다음 할 일'),E('span','',w.next));
+   const footer=E('div','board-card-footer');
+   const progress=E('details','board-progress'),sum=E('summary');
+   const chatted=E('time','dayage',clockStamp(w.at));chatted.dateTime=w.at;
+   sum.append(icon('clock'),E('span','','마지막 진행'),appendClock(E('span','dayage'),'age',w.at));
+   progress.append(sum,E('p','',w.latest),chatted);footer.append(progress);
+   {
+    const actions=E('div','board-actions');
+    if(marked){const undo=b('되돌리기',()=>logUpdate(a=>{delete a.items[w.key]}));undo.disabled=!ready;actions.append(undo);}
+    else{
+     if(running)actions.append(appendClock(E('span','daytimer'),'timer',l.running.end));
+     {
+      if(!running){const start=b('시작',()=>logUpdate(a=>{a.running={key:w.key,end:Date.now()+mins*60000}}),'daystart');start.disabled=!ready||!!l.running?.key;start.append(icon('play'));actions.append(start);}
+      const done=b('완료',()=>logUpdate(a=>{a.items[w.key]='완료';if(a.running?.key===w.key)a.running=null;}),running?'daystart':'board-secondary');done.disabled=!ready;done.append(icon('check'));actions.append(done);
+     }
+    }
+    footer.append(actions);
+   }
+   const cardLink=sourceLink(w);card.append(cardLink);
+   dragSource(card,cardLink,w.key);dropZone(card,w.key,index);
+   const content=E('div','board-card-body');content.append(next,footer);
+   card.append(head,content);list.append(card);
+ }
+ const note=E('p','dayrule','업데이트 '+clockStamp(dailyFeed.checkedAt));
+ board.append(list);
+ out.replaceChildren(heading,board,note);
+ if(hidden.length){
+   const removed=E('details','removed-projects');removed.append(E('summary','','삭제한 프로젝트 '+hidden.length+'개'));
+   for(const key of hidden){const r=E('div','line'),restore=b('복원',()=>restoreProject(key));restore.disabled=!ready;r.append(E('span','',frow(key).title),restore);removed.append(r);}
+   out.append(removed);
+ }
+}
+
+
+function overview(){
+ const out=$('main'),head=E('div','line shelf-head');head.append(E('h2','section-title','전체 프로젝트'),E('span','muted',projects.length+'개 프로젝트'));
+ const grid=E('div','cards');
+ projects.forEach((p,i)=>{
+  const id=p[0], group=state.tasks.filter(t=>t.project===id), active=group.filter(t=>t.status==='진행 중').length, complete=group.filter(t=>t.status==='완료').length, hold=group.filter(t=>t.status==='보류').length;
+  const card=b('',()=>select(id,rooms[id][0][0]),'project-card '+(i<2?'featured ':'')+id), top=E('div','card-top');
+  top.append(icon(id,'tile')); if(i<2)top.append(E('span','badge','핵심 프로젝트'));
+  const meta=E('div','card-meta'), strip=E('span','mini-strip');
+  const parts=[['done',complete],['active',active],['hold',hold],['',group.length-complete-active-hold]];
+  for(const [kind,n] of parts){if(n){const seg=E('i',kind);seg.style.flex=String(n);strip.append(seg);}}
+  const stats=active?'진행 '+active+'건':hold?'보류 '+hold+'건':complete?'완료 '+complete+'건':group.some(t=>t.status==='대기')?'대기 '+group.filter(t=>t.status==='대기').length+'건':'진행 중 없음';
+  meta.append(E('span','','하부 '+rooms[id].length),E('span','',stats));
+  if(group.length){strip.setAttribute('role','img');strip.setAttribute('aria-label','업무 '+group.length+'건 중 완료 '+complete+'건, 진행 중 '+active+'건, 보류 '+hold+'건');meta.append(strip);}
+  const update=weekly.find(w=>w[0]===id);
+  card.append(top,E('strong','card-name',p[1]));
+  if(update)card.append(E('span','weekly-badge',update[2]+(update[3]==='—'?'':' · '+update[3])));
+  card.append(meta);grid.append(card);
+ });
+ const footer=E('p','weekly-footer','최근 7일 기준 · 12/17~12/23 (한국시간). 카드에서 진행 기록과 다음 작업을 확인하세요.');
+ out.replaceChildren(head,grid,footer);
+}
+function focus(){
+ const f=$('focus'), chosen=pins();f.replaceChildren();
+ const picks=['lead','review'].filter(z=>!chosen.includes(z)).filter(z=>state.tasks.some(t=>t.id===z&&!['완료','보류'].includes(t.status)));
+ for(let i=0;i<2;i++){
+  const key=chosen[i]||picks[i-chosen.length], task=state.tasks.find(t=>t.id===key);
+  if(!task){f.append(E('div','muted','업무에서 ‘오늘에 추가’로 선택'));continue}
+  const bt=b('',()=>select(task.project,roomOf(task)[0]),i<chosen.length?'selected':'');
+  const tile=E('span','focus-icon'),wrap=E('span','focus-copy');tile.append(icon(task.project));
+  wrap.append(E('span','focus-kicker',(i<chosen.length?'오늘':'추천')+' · '+pfind(task.project)[1]),E('span','focus-title',task.title));bt.append(tile,wrap);f.append(bt);
+ }
+}
+async function toggle(t){
+ const ids=pins(), exists=ids.includes(t.id);
+ if(!exists&&ids.length===2){msg('두 칸이 찼습니다. 기존 업무 하나를 빼고 추가하세요.',true);return}
+ try{await change(s=>{s.today={date:kday(),ids:exists?ids.filter(i=>i!==t.id):[...ids,t.id]}})}catch{}
+}
+function currentTasks(){return state.tasks.filter(t=>t.project===pkey&&roomOf(t)[0]===rkey)}
+function addInfo(dl,key,val){dl.append(E('dt','',key),E('dd','',val))}
+function makePlan(){
+ const panel=E('div','box plan');panel.append(E('h3','','업로드 운영안 계산기'));
+ const row=E('div','row'), fields=[];let plan=[];try{plan=JSON.parse(state.notes?.['music-device-plan']||'[]')}catch{}
+ [['휴대폰 수',5,30],['대당 인스타',3,30],['대당 유튜브',3,30],['채널당 하루',1,30]].forEach(([name,v,max])=>{
+  const label=E('label','',name), el=E('input');el.type='number';el.min='0';el.max=max;el.step='1';el.value=(Array.isArray(plan)?plan[fields.length]:null)??v;
+  fields.push(el);label.append(el);row.append(label);
+ });
+ const result=E('output');result.setAttribute('aria-live','polite');
+ const detail=E('small','','휴대폰 5대는 확정이 아닌 계산 예시입니다. 같은 원본을 양쪽에 올리면 업로드 건수와 제작 편수가 다릅니다. PC는 편집·검수·업로드 보조 역할로 따로 배치하세요.');
+ const calc=()=>{const [devices,ig,yt,daily]=fields.map(e=>Math.max(0,Math.min(Number(e.max),Math.floor(Number(e.value)||0))));result.textContent='하루 '+(devices*(ig+yt)*daily)+'건 · 인스타 '+(devices*ig*daily)+'건 / 유튜브 '+(devices*yt*daily)+'건';if(ig===yt&&ig>0)result.textContent+=' · 같은 원본을 양쪽에 게시하면 '+(devices*ig*daily)+'편';};
+ fields.forEach(e=>e.oninput=calc);calc();const saver=b('운영안 저장',async()=>{try{await change(s=>{(s.notes??={})['music-device-plan']=JSON.stringify(fields.map(e=>Math.max(0,Math.min(Number(e.max),Math.floor(Number(e.value)||0)))));},false);saver.textContent='저장됨';}catch{}});saver.disabled=!ready;panel.append(row,result,detail,saver);return panel;
+}
+function weeklyBox(id){
+ const live=frow(id);const w=live?[id,live.title,live.status,clockStamp(live.at),live.latest,live.next,live.source]:weekly.find(w=>w[0]===id);if(!w)return null;
+ const el=E('section','box weekly-box'); const h=E('div','line');h.append(E('h3','','최근 채팅 업데이트'),E('span','weekly-badge',w[2]));
+ const body=E('dl','info');addInfo(body,'진행 기록',w[4]);addInfo(body,'다음 작업',w[5]);addInfo(body,'마지막 확인',w[3]==='—'?'기간 내 새 기록 없음':w[3]);
+ el.append(h,body);const src=E('p','weekly-footer','출처: ');src.append(w[7]?link(w[6],w[7]):E('span','',w[6]));el.append(src);return el;
+}
+function middle(){
+ const p=pfind(pkey),orig=rfind(pkey,rkey),fresh=frow(pkey),r=fresh?.room===rkey?[...orig.slice(0,3),fresh.latest,fresh.next,...orig.slice(5)]:orig,out=$('main'),tasks=currentTasks(),head=E('header','room-head');
+ head.append(icon(p[0],'tile room-icon'),E('p','crumb',p[1]),E('h2','',r[1]));
+ const flags=E('div','row');
+ if(pkey==='mall'&&rkey==='entry')flags.append(E('span','tag gray','변경신고 처리 대기'));
+ flags.append(E('span','tag','업무 '+tasks.length+'건'),E('span','tag','완료 '+tasks.filter(t=>t.status==='완료').length+'건'));
+ const aiJump=b('AI 작업 창',()=>{$('ai').focus({preventScroll:true});$('ai').scrollIntoView({block:'start'});},'to-ai');flags.append(aiJump);
+ head.append(flags);out.replaceChildren(head);const snapshot=weeklyBox(pkey);if(snapshot)out.append(snapshot);
+ const box=E('section','box now'),next=tasks.find(t=>!['완료','보류','대기'].includes(t.status)),call=E('div','next-action');
+ call.append(E('strong','','다음 작업'),E('p','',next?.next||r[4]));
+ box.append(E('h3','','진행 상황'),E('p','status-copy',r[3]),call);
+ const fold=E('details','fold'),dl=E('dl');
+ addInfo(dl,'마지막 작업',tasks.map(t=>t.last).filter(Boolean).sort().at(-1)||'미확인');
+ addInfo(dl,'주간 목표',state.goals[pkey]||p[5]);
+ const goal=b('주간 목표 수정',()=>editGoal(pkey));goal.disabled=!ready;
+ fold.append(E('summary','','주간 목표 · 작업일 보기'),dl,goal);box.append(fold);out.append(box);
+ if(pkey==='music'&&rkey==='upload')out.append(makePlan());
+ const list=E('section','tasks'), heading=E('div','line');const add=b('업무 추가',()=>edit({project:pkey,group:r[1]}));add.disabled=!ready;heading.append(E('h3','','세부 업무'),add);list.append(heading);
+ tasks.forEach(t=>{
+  const row=E('div','task'),info=E('div'),pill=E('span','pill',t.status);pill.dataset.status=t.status;
+  info.append(pill,E('strong','',t.title),E('p','muted',t.next||'다음 작업 미정'),E('div','muted',(t.owner||'담당 미정')+(t.due?' · 다음 확인 '+t.due:'')));
+  const actions=E('div','buttons'),eb=b('편집',()=>edit(t));eb.disabled=!ready;actions.append(eb);
+  if(pins().includes(t.id)||!['완료','보류'].includes(t.status)){const tb=b(pins().includes(t.id)?'오늘에서 빼기':'오늘에 추가',()=>toggle(t));tb.disabled=!ready;actions.append(tb)}
+  row.append(info,actions);list.append(row);
+ });
+ out.append(list);
+ if(p[7].length){const box=E('section','box'), links=E('div','links');p[7].forEach(l=>links.append(link(l[0],l[1])));box.append(E('h3','','연결 자료'),links);out.append(box)}
+ if(pkey==='google'&&rkey==='support'){const x=E('div','links');x.append(link('지원금다락방 개편 대화 · 참고',connected.blogThread));out.append(x)}
+}
+function brief(p,r,tasks){
+ const extra=p[0]==='music'&&r[0]==='upload'?'\n하루 목표 예시: 휴대폰 1대당 인스타 3채널·유튜브 3채널, 채널당 1건. 5대면 하루 30업로드이며 같은 원본을 교차 게시하면 제작 15편. 운영 가능 채널·담당을 검증하고 광고·예약 발행은 하지 마세요.':'';
+ return [p[1]+' / '+r[1],'현재: '+r[3],'다음: '+r[4],...tasks.map(t=>'• '+t.title+' ['+t.status+'] '+t.next),'이 맥락에서 다음 실행안 1개와 필요한 확인 사항을 정리해 주세요. 미확인 내용은 단정하지 마세요.'+extra].join('\n').slice(0,2000);
+}
+function ai(){
+ const p=pfind(pkey),r=rfind(pkey,rkey),out=$('ai'),key=noteKey();out.replaceChildren();
+ const head=E('div','assisthead');head.append(icon('ai'),E('h2','','AI 작업 창'));
+ out.append(head,E('p','','선택한 하부 프로젝트를 ChatGPT에서 이어서 작업하세요.'));
+ out.append(link(r[5]?r[6]+' 열기':'ChatGPT 열기',r[5]||'https://chatgpt.com/','button primary'));
+ const text=E('textarea');text.maxLength=2000;text.id='brief';text.value=state.notes?.[key]??brief(p,r,currentTasks());
+ const fold=E('details','fold'),label=E('label','','AI에게 넘길 내용');label.htmlFor='brief';
+ const feedback=E('div','message');feedback.setAttribute('aria-live','polite');
+ const copy=b('브리프 복사',async()=>{try{await navigator.clipboard.writeText(text.value);feedback.textContent='복사했습니다. ChatGPT 대화에 붙여 넣으세요.'}catch{fold.open=true;text.select();feedback.textContent='내용을 선택했습니다. 직접 복사해 주세요.'}},'button');
+ const save=b('브리프 저장',async()=>{try{await change(s=>{(s.notes??={})[key]=text.value},false);feedback.textContent='이 하부 프로젝트에 저장했습니다.'}catch(e){feedback.textContent=e.message}});save.disabled=!ready;
+ out.append(copy,feedback);fold.append(E('summary','','브리프 보기 · 수정'),label,text,save);out.append(fold);
+ out.append(E('small','open-note',r[5]?'대화는 새 탭에서 열립니다.':'연결된 기존 대화는 아직 없습니다.'));
+
+}
+function field(name,title,val='',type='text',vals=[],max=130){
+ const label=E('label','',title),el=E(type==='date'||type==='text'?'input':type);
+ if(el.tagName==='INPUT')el.type=type;if(type==='select')vals.forEach(v=>el.append(E('option','',v)));else if(type!=='date')el.maxLength=max;
+ el.name=name;el.value=val;if(name==='title')el.required=true;label.append(el);return label;
+}
+function editGoal(project){editing={goal:true,project};$('editTitle').textContent=pfind(project)[1]+' 주간 목표';$('error').textContent='';$('fields').replaceChildren(field('goal','주간 목표',state.goals[project]??pfind(project)[5],'textarea',[],500));$('dialog').showModal()}
+function edit(t){
+ editing=t;$('editTitle').textContent=t.id?'업무 편집':'세부 업무 추가';$('error').textContent='';
+ $('fields').replaceChildren(field('title','업무 이름',t.title),field('owner','담당',t.owner,'text',[],80),field('status','상태',t.status||statuses[0],'select',statuses),field('next','다음 작업',t.next,'textarea',[],900),field('last','마지막 작업일',t.last,'date'),field('due','다음 확인일',t.due,'date'));$('dialog').showModal()
+}
+$('form').onsubmit=async e=>{
+ e.preventDefault();$('save').disabled=true;$('error').textContent='';
+ const t=editing,x=Object.fromEntries(new FormData(e.currentTarget));
+ try{await change(s=>{if(t.goal){s.goals[t.project]=x.goal.trim();return;}const v={...t,...x,title:x.title.trim(),id:t.id||crypto.randomUUID()};if(v.status==='완료'&&!v.last)v.last=kday();const i=s.tasks.findIndex(w=>w.id===v.id);if(i<0)s.tasks.push(v);else s.tasks[i]=v;});$('dialog').close()}
+ catch(e){$('error').textContent=e.message}finally{$('save').disabled=false}
+};
+$('close').onclick=()=>$('dialog').close();
+$('menu').onclick=()=>{const visible=$('side').classList.toggle('shown');$('menu').setAttribute('aria-expanded',String(visible));};
+$('brand').onclick=()=>home();
+function render(){$('todayDate').textContent=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'long'}).format(new Date());$('shell').classList.toggle('room-mode',!!pkey);$('workspace').classList.toggle('overview',!pkey);focus();nav();if(pkey){middle();ai()}else{dayHome();$('ai').replaceChildren()}}
+render();load();
+
+}
+</script></body></html>
