@@ -268,6 +268,11 @@ body:has(.project-board){background:radial-gradient(ellipse at 15% -10%,#1c2e4b 
  .project-board .board-actions button,.project-board .board-progress summary{min-height:42px}
 }
 @media(max-width:375px){.project-board .board-actions button{padding-inline:7px}.project-board .board-actions{gap:4px}.project-board .board-card-footer{column-gap:6px}}
+
+/* Touch reorder: keep page scrolling everywhere except the priority handle. */
+.project-board .priority-rank{position:relative;z-index:3;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+.project-board .board-card.work-dragging .priority-rank{cursor:grabbing}
+@media(any-pointer:coarse){.project-board .priority-rank{min-height:44px}}
 </style></head><body><header class="top"><div class="shell line"><button type="button" class="brand" id="brand"><span class="mark" aria-hidden="true">▦</span>프로젝트 작업실</button><div class="row"><button type="button" class="mobile" id="menu" aria-controls="side" aria-expanded="false">프로젝트 목록</button><span class="date" id="todayDate"></span><span class="private">나만 보기</span></div></div></header>
 <div class="shell" id="shell"><section class="intro">
 <div class="focus" id="focus" hidden></div><div id="message" class="message" aria-live="polite"></div></section>
@@ -470,6 +475,60 @@ function dragSource(card,anchor,key){
  });
  card.addEventListener('dragend',()=>{draggedProject=null;clearDropStyle()});
 }
+function touchReorder(handle,card,key,list){
+ let active=null;
+ const paint=()=>{
+  if(!active?.moving)return;
+  const cards=Array.from(list.querySelectorAll('.board-card'));
+  const bounds=list.getBoundingClientRect();
+  if(active.x<bounds.left-20||active.x>bounds.right+20){
+   active.dest=null;
+   cards.forEach(n=>n.classList.remove('drop-before','drop-after'));
+   return;
+  }
+  const boundary=cards.findIndex(n=>{const r=n.getBoundingClientRect();return active.y<r.top+r.height/2;});
+  const at=boundary<0?cards.length:boundary, from=cards.indexOf(card);
+  active.dest=from<0?null:at-(from<at?1:0);
+  cards.forEach((n,i)=>{
+   n.classList.toggle('drop-before',active.dest!==from&&i===at);
+   n.classList.toggle('drop-after',active.dest!==from&&at===cards.length&&i===cards.length-1);
+  });
+ };
+ const scroll=()=>{
+  if(!active?.moving||!card.isConnected){finish(null);return;}
+  const edge=76, top=active.y, bottom=window.innerHeight-active.y;
+  const speed=top<edge?-Math.ceil((edge-Math.max(0,top))/3):bottom<edge?Math.ceil((edge-Math.max(0,bottom))/3):0;
+  if(speed)window.scrollBy(0,speed);
+  paint();
+  active.frame=requestAnimationFrame(scroll);
+ };
+ function finish(ev){
+  if(!active||(ev&&ev.pointerId!==active.id))return;
+  if(ev?.type==='pointerup'){active.x=ev.clientX;active.y=ev.clientY;paint();}
+  const {id,frame,dest,moving}=active;
+  active=null;
+  if(frame!=null)cancelAnimationFrame(frame);
+  if(handle.hasPointerCapture(id))handle.releasePointerCapture(id);
+  clearDropStyle();
+  if(ev?.type==='pointerup'&&moving&&dest!=null){ev.preventDefault();void moveProject(key,dest);}
+ }
+ handle.addEventListener('pointerdown',ev=>{
+  if(!ready||busy||active||!ev.isPrimary||!['touch','pen'].includes(ev.pointerType))return;
+  active={id:ev.pointerId,startX:ev.clientX,startY:ev.clientY,x:ev.clientX,y:ev.clientY,moving:false,dest:null};
+  handle.setPointerCapture(ev.pointerId);
+ });
+ handle.addEventListener('pointermove',ev=>{
+  if(!active||ev.pointerId!==active.id)return;
+  active.x=ev.clientX;active.y=ev.clientY;
+  if(!active.moving&&Math.hypot(active.x-active.startX,active.y-active.startY)>=7){
+   active.moving=true;card.classList.add('work-dragging');
+   active.frame=requestAnimationFrame(scroll);
+  }
+  if(active.moving){ev.preventDefault();paint();}
+ });
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])handle.addEventListener(type,finish);
+ handle.addEventListener('contextmenu',ev=>{if(active)ev.preventDefault()});
+}
 function showRow(row){if(row.room)select(row.project||row.key,row.room);}
 function sourceLink(row){const l=E('a','work-card-link');l.href='codex://threads/'+row.sourceThread+'?hostId=local';l.setAttribute('aria-label',row.title+' 원본 채팅 열기');return l;}
 function appendClock(node,kind,value){
@@ -546,7 +605,7 @@ function dayHome(){
     footer.append(actions);
    }
    const cardLink=sourceLink(w);card.append(cardLink);
-   dragSource(card,cardLink,w.key);dropZone(card,w.key,index);
+   dragSource(card,cardLink,w.key);dropZone(card,w.key,index);touchReorder(rank,card,w.key,list);
    const content=E('div','board-card-body');content.append(next,footer);
    card.append(head,content);list.append(card);
  }
