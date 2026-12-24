@@ -269,7 +269,13 @@ body:has(.project-board){background:radial-gradient(ellipse at 15% -10%,#1c2e4b 
 }
 @media(max-width:375px){.project-board .board-actions button{padding-inline:7px}.project-board .board-actions{gap:4px}.project-board .board-card-footer{column-gap:6px}}
 
-/* Touch reorder: keep page scrolling everywhere except the priority handle. */
+/* Mobile tap is routed by the card. No native link overlays the touch handle. */
+@media(any-pointer:coarse),(max-width:640px){
+ .project-board .board-card>.work-card-link,.project-board .board-card>.work-card-link::after{pointer-events:none}
+ .project-board .board-card{cursor:pointer}
+ .project-board .priority-rank{min-height:44px;min-width:64px}
+}
+
 .project-board .priority-rank{position:relative;z-index:3;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
 .project-board .board-card.work-dragging .priority-rank{cursor:grabbing}
 @media(any-pointer:coarse){.project-board .priority-rank{min-height:44px}}
@@ -514,6 +520,7 @@ function touchReorder(handle,card,key,list){
  }
  handle.addEventListener('pointerdown',ev=>{
   if(!ready||busy||active||!ev.isPrimary||!['touch','pen'].includes(ev.pointerType))return;
+  ev.preventDefault();
   active={id:ev.pointerId,startX:ev.clientX,startY:ev.clientY,x:ev.clientX,y:ev.clientY,moving:false,dest:null};
   handle.setPointerCapture(ev.pointerId);
  });
@@ -527,7 +534,7 @@ function touchReorder(handle,card,key,list){
   if(active.moving){ev.preventDefault();paint();}
  });
  for(const type of ['pointerup','pointercancel','lostpointercapture'])handle.addEventListener(type,finish);
- handle.addEventListener('contextmenu',ev=>{if(active)ev.preventDefault()});
+ handle.addEventListener('contextmenu',ev=>{ev.preventDefault();ev.stopPropagation()});
 }
 function showRow(row){if(row.room)select(row.project||row.key,row.room);}
 function sourceLink(row){const l=E('a','work-card-link');l.href='codex://threads/'+row.sourceThread+'?hostId=local';l.setAttribute('aria-label',row.title+' 원본 채팅 열기');return l;}
@@ -605,6 +612,10 @@ function dayHome(){
     footer.append(actions);
    }
    const cardLink=sourceLink(w);card.append(cardLink);
+   card.addEventListener('click',ev=>{
+    if(ev.defaultPrevented||ev.button!==0||draggedProject||ev.target.closest('a,button,select,label,summary,details,dialog,.priority-rank'))return;
+    cardLink.click();
+   });
    dragSource(card,cardLink,w.key);dropZone(card,w.key,index);touchReorder(rank,card,w.key,list);
    const content=E('div','board-card-body');content.append(next,footer);
    card.append(head,content);list.append(card);
