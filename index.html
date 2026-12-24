@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>프로젝트 작업실</title><style>:root{color-scheme:dark;--bg:#0c0d10;--panel:#15171c;--panel-alt:#1b1e24;--edge:#2a2e37;--text:#f6f7f9;--muted:#b4b9c5;--dim:#9da3b1;--yellow:#fbe060;--ink:#15150d;font:16px/1.55 system-ui,-apple-system,"Malgun Gothic",sans-serif}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://workdesk-login-gateway.salty-puppy-5873.chatgpt.site; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>프로젝트 작업실</title><style>:root{color-scheme:dark;--bg:#0c0d10;--panel:#15171c;--panel-alt:#1b1e24;--edge:#2a2e37;--text:#f6f7f9;--muted:#b4b9c5;--dim:#9da3b1;--yellow:#fbe060;--ink:#15150d;font:16px/1.55 system-ui,-apple-system,"Malgun Gothic",sans-serif}
 *,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}a{color:inherit}button,.button{border:1px solid var(--edge);border-radius:10px;color:var(--text);background:#1c1f26;min-height:40px;padding:.48rem .8rem;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;font-weight:650;font-size:.875rem;text-align:center}button:hover,.button:hover{border-color:var(--yellow);color:var(--yellow)}button:disabled{opacity:.55;cursor:default}button.primary,.button.primary{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}button.primary:hover,.button.primary:hover{background:#ffeb91}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}h1,h2,h3,p,dl{margin:0}h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.044em}svg{display:block}.icon{flex:none;width:20px;height:20px;display:inline-grid;place-items:center}.icon svg{width:100%;height:100%}.muted{color:var(--muted)}.quiet{color:var(--dim)}.num{font-variant-numeric:tabular-nums}.eyebrow{letter-spacing:.11em;font-size:.8125rem;font-weight:800}.line,.row,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.line{justify-content:space-between}.buttons{gap:.5rem}.top{border-bottom:1px solid var(--edge);background:#101116}.shell{width:min(100% - 64px,1580px);margin:auto}.top>.shell{min-height:70px;padding:.65rem 0}.brand{border:0;background:transparent;padding:0;min-height:44px;font-size:1rem;font-weight:850;letter-spacing:-.035em;gap:.7rem}.brand .mark{width:36px;height:36px;background:var(--yellow);color:#171507;border-radius:11px;display:grid;place-items:center;font-size:1.25rem}.top .date{color:var(--muted);font-size:.875rem}.top .private{display:flex;gap:.4rem;align-items:center;color:var(--muted);font-size:.875rem;border-left:1px solid var(--edge);padding-left:.85rem;margin-left:.3rem}.private .icon{width:16px;height:16px}.mobile{display:none}
 .intro{padding:30px 0 22px}.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:208px;background:var(--yellow);color:var(--ink);overflow:hidden;border-radius:22px;border:1px solid #fce780}.hero-copy{z-index:1;padding:34px clamp(24px,4vw,65px)}.hero h1{font-size:clamp(2.05rem,4.5vw,4.05rem);font-weight:880;line-height:1.12;margin-top:.4rem}.hero p:last-child{font-weight:650;margin-top:.62rem;font-size:1rem;color:#33311b}.hero-visual{position:relative;height:100%;min-height:120px;overflow:hidden;mask-image:linear-gradient(90deg,transparent 0%,black 16%)}.hero-visual svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.overview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2.05rem 0 .8rem}.overview-head h2{font-size:1.28rem}.overview-head span,.focus-kicker{font-size:.875rem;color:var(--muted)}.focus{display:grid;grid-template-columns:1fr 1fr;gap:12px}.focus button,.focus>.muted{min-width:0;min-height:78px;border-radius:14px;border:1px solid var(--edge);background:var(--panel);padding:12px 16px;justify-content:flex-start;text-align:left}.focus button .focus-icon{width:37px;height:37px;border-radius:10px;background:#fbe06019;color:var(--yellow);display:grid;place-items:center;flex:none}.focus button .focus-copy{display:grid;gap:.12rem;min-width:0}.focus button .focus-title{font-size:.975rem;font-weight:800;overflow:hidden;text-overflow:ellipsis}.focus button .focus-kicker{font-size:.875rem}.focus button.selected{border-color:#766638}.focus button:hover{background:#201f19;border-color:var(--yellow)}.message{min-height:1.3em;font-size:.875rem;color:var(--dim)}.intro>.message{margin-top:10px;text-align:right}.msgerr{color:#ffaea5}.room-mode .hero,.room-mode .overview-head,.room-mode .focus{display:none}.room-mode .intro{padding:8px 0}.room-mode .intro>.message{margin:0}.workspace{padding-bottom:42px;display:grid;grid-template-columns:228px minmax(0,1fr) 300px;gap:20px;align-items:start}.workspace.overview{grid-template-columns:minmax(0,1fr)}.workspace.overview>.side,.workspace.overview>.assistant{display:none}.workspace.overview>.main{padding:0}.side{min-width:0;padding:12px 0}.side h2{font-size:.9rem;color:var(--muted);letter-spacing:0;margin:.7rem .45rem 1rem}.side .home{width:100%;justify-content:flex-start;background:var(--panel);margin-bottom:.75rem}.side details{border-bottom:1px solid #24272f;padding:.27rem 0}.side summary{display:flex;align-items:center;gap:9px;list-style:none;font-size:.9rem;font-weight:750;cursor:pointer;padding:.53rem .35rem;border-radius:8px}.side summary::-webkit-details-marker{display:none}.side summary:hover{color:var(--yellow);background:var(--panel)}.side summary .icon{width:17px;height:17px;color:var(--yellow)}.side summary i{width:7px;height:7px;border-bottom:1.5px solid var(--dim);border-right:1.5px solid var(--dim);transform:rotate(-45deg);margin-left:auto;margin-right:4px}.side details[open] summary i{transform:rotate(45deg)}.side ul{list-style:none;padding:0 0 .35rem .65rem;margin:.1rem 0 0 .75rem;border-left:1px solid var(--edge)}.side li button{font-weight:600;display:block;text-align:left;width:100%;background:none;border:1px solid transparent;min-height:36px;padding:.38rem .5rem;line-height:1.42}.side li button[aria-current]{background:#2b2819;border-color:#4e4323;color:var(--yellow)}.side li button:hover{color:var(--yellow)}.main{min-width:0;scroll-margin-top:.6rem;outline:none}.section-title{font-size:clamp(1.45rem,3vw,2rem);font-weight:850}.shelf-head{margin:5px 0 14px}.shelf-head .muted{font-size:.875rem}
 .cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.project-card{grid-column:span 4;position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;min-height:150px;gap:14px;background:#15171c;border:1px solid var(--edge);border-radius:17px;padding:18px;text-align:left;overflow:hidden}.project-card.featured{grid-column:span 6;min-height:180px;background:radial-gradient(ellipse at top right,#3c3418 0%,#1a1a1a 62%);border-color:#504729}.project-card.featured.music{background:radial-gradient(ellipse at top right,#27243d 0%,#18181f 62%);border-color:#3e3757}.project-card:hover{background:#22232a;border-color:var(--yellow);color:var(--text)}.card-top{display:flex;align-items:center;justify-content:space-between;gap:6px}.icon.tile{height:39px;width:39px;border-radius:11px;background:#282a32;color:var(--yellow)}.icon.tile svg{width:21px;height:21px}.featured .icon.tile{background:#fbe060;color:#1b180c}.featured.music .icon.tile{background:#d3c3ff;color:#251744}.project-card .badge{color:#c9ccd5;font-size:.875rem;font-weight:600}.project-card .card-name{font-size:clamp(1.05rem,2.1vw,1.4rem);font-weight:860;letter-spacing:-.055em;overflow-wrap:anywhere}.project-card.featured .card-name{font-size:clamp(1.25rem,2.75vw,1.9rem)}.card-meta{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.875rem}.mini-strip{display:flex;gap:3px;min-width:48px;max-width:95px;flex:1;margin-left:auto}.mini-strip i{height:5px;flex:1;border-radius:9px;background:#474b57}.mini-strip .active{background:#e9ce59}.mini-strip .done{background:#72d5ab}.mini-strip .hold{background:#777689}
@@ -273,50 +273,46 @@ body:has(.project-board){background:radial-gradient(ellipse at 15% -10%,#1c2e4b 
 <div class="focus" id="focus" hidden></div><div id="message" class="message" aria-live="polite"></div></section>
 <div class="workspace" id="workspace" hidden><nav class="side" id="side" aria-label="프로젝트 목록"></nav><main class="main" id="main" tabindex="-1"></main><aside class="assistant" aria-label="AI 작업 창" id="ai" tabindex="-1"></aside></div></div>
 <dialog class="overlay" id="dialog"><form id="form"><h2 id="editTitle">업무 편집</h2><div id="fields"></div><div id="error" class="message msgerr" aria-live="polite"></div><div class="buttons"><button id="close" type="button">취소</button><button class="primary" id="save" type="submit">저장</button></div></form></dialog>
-<dialog id="cardMenu" class="board-dialog" aria-labelledby="cardMenuTitle"><div class="line"><h2 id="cardMenuTitle">카드 메뉴</h2><button id="cardMenuClose" type="button">닫기</button></div><div id="cardMenuBody"></div></dialog><style>[hidden]{display:none!important}body{background:#0b1528}.connect{max-width:48rem;margin:8vh auto;padding:clamp(1rem,4vw,2rem);border:1px solid #465a7b;border-radius:18px;background:#182a48;color:#f7f9ff}.connect h1{font-size:clamp(1.65rem,5vw,2.5rem);margin:0 0 .7rem}.connect p{margin:0 0 1rem}.connect .minor{color:#c9d5ea}.connect a{font-size:.95rem}.connect .buttons{display:flex;align-items:center;gap:1rem}</style><section class="connect shell" id="connect"><h1>프로젝트 작업실</h1><p>업무 목록과 메모는 비공개예요. 본인 확인 후 작업실을 연결하세요.</p><div class="buttons"><button class="primary" id="connectButton" type="button">비공개 작업실 연결</button><a href="https://workdesk-daily.salty-puppy-5873.chatgpt.site/" target="_blank" rel="noopener">기존 작업실 열기</a></div><p class="minor" id="connectStatus" role="status"></p></section><div class="shell" hidden id="disconnectWrap"><button id="disconnect" type="button">연결 해제</button></div><script>'use strict';
-const privateOrigin='https://workdesk-daily.salty-puppy-5873.chatgpt.site';
-const byId=id=>document.getElementById(id), setStatus=message=>{byId('connectStatus').textContent=message;};
-let popup=null, port=null, rpcId=0, linked=false, started=false, monitor=0;
-const pending=new Map();
-function clearPending(){for(const entry of pending.values()){clearTimeout(entry.timer);entry.reject(new Error('작업실 연결이 끊겼습니다.'));}pending.clear();}
-function showPrivateGate(message){if(port)port.close();port=null;clearPending();linked=false;clearInterval(monitor);byId('workspace').hidden=true;byId('main').replaceChildren();byId('side').replaceChildren();byId('ai').replaceChildren();byId('focus').replaceChildren();byId('message').textContent='';byId('connect').hidden=false;byId('disconnectWrap').hidden=true;setStatus(message);}
-function rpcFetch(path,options={}){
- if(!linked||!port)return Promise.reject(new Error('작업실을 다시 연결해 주세요.'));
- return new Promise((resolve,reject)=>{
-  const id=++rpcId;const timer=setTimeout(()=>{pending.delete(id);reject(new Error('저장소 응답이 늦어요.'));},12000);
-  pending.set(id,{resolve,reject,timer});
-  port.postMessage({id,path,method:options.method||'GET',body:options.body});
- });
+<dialog id="cardMenu" class="board-dialog" aria-labelledby="cardMenuTitle"><div class="line"><h2 id="cardMenuTitle">카드 메뉴</h2><button id="cardMenuClose" type="button">닫기</button></div><div id="cardMenuBody"></div></dialog><style>[hidden]{display:none!important}body{background:#0b1528}.connect{width:min(calc(100% - 2rem),32rem);margin:8vh auto;padding:clamp(1rem,5vw,2rem);border:1px solid #465a7b;border-radius:20px;background:#182a48;color:#f7f9ff}.connect h1{font-size:clamp(1.65rem,6vw,2.4rem);margin:0 0 .5rem}.connect p{margin:0 0 1rem;color:#c9d5ea}.connect label{display:block;font-size:.95rem;margin:.75rem 0}.connect input{width:100%;display:block;margin:.3rem 0;padding:.7rem .85rem;border:1px solid #637b9d;color:#f7f9ff;border-radius:.7rem;background:#0b1528}.connect button{margin-top:.5rem;width:100%;min-height:46px}.connect .minor{min-height:1.2rem;margin-top:.75rem}.disconnect-bar{display:flex;justify-content:flex-end;margin-top:.4rem}</style><section class="connect" id="connect"><h1>프로젝트 작업실</h1><p>작업실 전용 관리자 계정으로 로그인하세요.</p><form id="loginForm"><label>관리자 아이디<input id="adminUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="75" required></label><label>비밀번호<input id="adminPass" type="password" autocomplete="current-password" maxlength="128" required></label><button class="primary" id="loginButton" type="submit">로그인</button></form><p class="minor" id="connectStatus" role="status"></p></section><div class="shell disconnect-bar" hidden id="disconnectWrap"><button id="disconnect" type="button">로그아웃</button></div><script>'use strict';
+const apiOrigin="https://workdesk-login-gateway.salty-puppy-5873.chatgpt.site";
+const adminKey='workdesk-admin-session';
+const byId=id=>document.getElementById(id);
+let token=null,started=false;
+try{token=localStorage.getItem(adminKey);}catch{}
+function say(text){byId('connectStatus').textContent=text;}
+function setToken(value){token=value;try{if(value)localStorage.setItem(adminKey,value);else localStorage.removeItem(adminKey);}catch{}}
+function returnToLogin(){
+ setToken(null);if(started){location.reload();return;}
+ byId('workspace').hidden=true;byId('connect').hidden=false;byId('disconnectWrap').hidden=true;
 }
-window.addEventListener('message',event=>{
- if(event.origin!==privateOrigin||event.source!==popup||event.data?.type!=='workdesk-ready'||started||port)return;
- const channel=new MessageChannel();port=channel.port1;
- port.onmessage=async({data:m})=>{
-  if(m?.type==='connected'&&!linked){
-   linked=true;
-   try{
-    const response=await rpcFetch('/api/github-bootstrap');const data=await response.json();
-    if(!response.ok||!Array.isArray(data.projects)||!Array.isArray(data.feed?.rows))throw new Error('비공개 데이터를 읽지 못했습니다.');
-    started=true;byId('connect').hidden=true;byId('workspace').hidden=false;byId('disconnectWrap').hidden=false;
-    runWorkdesk(data,rpcFetch);
-   }catch{showPrivateGate('연결하지 못했어요. 기존 작업실에서 로그인한 뒤 다시 연결해 주세요.');}
-   return;
-  }
-  const entry=pending.get(m?.id);if(!entry)return;
-  pending.delete(m.id);clearTimeout(entry.timer);
-  entry.resolve(new Response(JSON.stringify(m.body),{status:m.status,headers:{'Content-Type':'application/json'}}));
- };
- popup.postMessage({type:'workdesk-connect'},privateOrigin,[channel.port2]);
+async function api(path,options={}){
+ const h={'Content-Type':'application/json'};
+ if(token&&path!=='/login')h.Authorization='Bearer '+token;
+ return fetch(apiOrigin+path,{method:options.method||'GET',body:options.body,headers:h,cache:'no-store',redirect:'error',credentials:'omit'});
+}
+async function rpcFetch(path,options={}){
+ const m={'/api/workspace':'/workspace','/api/daily-feed':'/daily-feed'};
+ if(!m[path])throw new Error('지원하지 않는 작업입니다.');
+ const r=await api(m[path],options);if(r.status===401)returnToLogin();return r;
+}
+async function openDesk(){
+ const r=await api('/bootstrap');const x=await r.json();
+ if(r.status===401){returnToLogin();throw new Error('관리자 로그인 후 이용할 수 있어요.');}
+ if(!r.ok||!Array.isArray(x.projects)||!Array.isArray(x.feed?.rows))throw new Error(x.error||'작업실이 아직 연결되지 않았어요.');
+ if(!started){started=true;byId('workspace').hidden=false;byId('connect').hidden=true;byId('disconnectWrap').hidden=false;runWorkdesk(x,rpcFetch);}
+}
+byId('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();const b=byId('loginButton');b.disabled=true;say('로그인 중…');
+ try{
+  const body=JSON.stringify({username:byId('adminUser').value.trim(),password:byId('adminPass').value});
+  const r=await api('/login',{method:'POST',body});const x=await r.json();
+  if(!r.ok||!/^([0-9a-f]{64})$/.test(x.token||''))throw new Error(x.error||'로그인에 실패했습니다.');
+  setToken(x.token);byId('adminPass').value='';await openDesk();
+ }catch(e){say(e.message==='Failed to fetch'?'작업실 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.':e.message);}
+ finally{b.disabled=false;}
 });
-byId('connectButton').onclick=()=>{
- if(started){location.reload();return;}
- if(popup&&!popup.closed){popup.focus();return;}
- popup=window.open(privateOrigin+'/github-connect','workdeskPrivateConnection','popup,width=460,height=420');
- if(!popup){setStatus('팝업이 차단됐어요. 브라우저에서 팝업을 허용한 뒤 연결해 주세요.');return;}
- setStatus('새 창에서 로그인한 뒤 ‘작업실 연결’을 누르고 이 탭으로 돌아와 주세요.');
- clearInterval(monitor);monitor=setInterval(()=>{if(popup?.closed){popup=null;showPrivateGate('연결 창이 닫혔어요. 다시 연결하면 업무를 이어갈 수 있어요.');}},1500);
-};
-byId('disconnect').onclick=()=>{if(popup&&!popup.closed)popup.close();showPrivateGate('연결을 해제했어요.');location.reload();};
+byId('disconnect').onclick=async()=>{try{await api('/logout',{method:'POST',body:'{}'});}finally{returnToLogin();}};
+if(token)openDesk().catch(e=>say(e.message));
 function runWorkdesk(connected,fetch){
 
 const projects=connected.projects, rooms=connected.rooms, weekly=connected.weekly, delta=connected.delta, statuses=['확인 필요','진행 중','대기','보류','검토 예정','완료'];
