@@ -487,7 +487,7 @@ function dragSource(card,anchor,key){
  card.addEventListener('dragend',()=>{draggedProject=null;clearDropStyle()});
 }
 function touchReorder(handle,card,key,list,onTap){
- let active=null;
+ let active=null, suppressClickUntil=0;
  const paint=()=>{
   if(!active?.moving)return;
   const cards=Array.from(list.querySelectorAll('.board-card'));
@@ -518,13 +518,15 @@ function touchReorder(handle,card,key,list,onTap){
   if(ev?.type==='pointerup'){active.x=ev.clientX;active.y=ev.clientY;paint();}
   const {id,frame,dest,moving}=active;
   active=null;
+  if(moving)suppressClickUntil=Date.now()+350;
   if(frame!=null)cancelAnimationFrame(frame);
   if(handle.hasPointerCapture?.(id))handle.releasePointerCapture(id);
   clearDropStyle();
   if(ev?.type==='pointerup'&&moving&&dest!=null){ev.preventDefault();void moveProject(key,dest);}
  }
  handle.addEventListener('pointerdown',ev=>{
-  if(!ready||busy||active||!ev.isPrimary||ev.pointerType!=='pen')return;
+  if(!ready||busy||active||!ev.isPrimary||!['pen','mouse'].includes(ev.pointerType)||(ev.button??0)!==0)return;
+  suppressClickUntil=0;
   ev.preventDefault();
   active={id:ev.pointerId,startX:ev.clientX,startY:ev.clientY,x:ev.clientX,y:ev.clientY,moving:false,dest:null};
   handle.setPointerCapture(ev.pointerId);
@@ -565,6 +567,13 @@ function touchReorder(handle,card,key,list,onTap){
   finish(touchEvent(ev,t,type==='touchend'?'pointerup':'pointercancel'));
   if(tap)onTap?.();
  },{passive:false});
+ // The right-side handle owns the pointer; the rest of the card keeps native mouse drag.
+ handle.addEventListener('dragstart',ev=>{ev.preventDefault();ev.stopPropagation()});
+ handle.addEventListener('click',ev=>{
+  if(active?.moving||(ev.detail>0&&Date.now()<suppressClickUntil)){
+   ev.preventDefault();ev.stopImmediatePropagation();
+  }
+ },true);
  handle.addEventListener('contextmenu',ev=>{ev.preventDefault();ev.stopPropagation()});
 }
 function showRow(row){if(row.room)select(row.project||row.key,row.room);}
