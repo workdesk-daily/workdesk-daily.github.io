@@ -577,7 +577,7 @@ function touchReorder(handle,card,key,list,onTap){
  handle.addEventListener('contextmenu',ev=>{ev.preventDefault();ev.stopPropagation()});
 }
 function showRow(row){if(row.room)select(row.project||row.key,row.room);}
-function sourceLink(row){const l=E('a','work-card-link');l.href='codex://threads/'+row.sourceThread+'?hostId=local';l.setAttribute('aria-label',row.title+' 원본 채팅 열기');return l;}
+function sourceLink(row){const l=E('a','work-card-link');l.href=row.sourceType==='chatgpt'?'https://chatgpt.com/c/'+encodeURIComponent(row.sourceThread):'codex://threads/'+row.sourceThread+'?hostId=local';l.setAttribute('aria-label',row.title+' 원본 채팅 열기');return l;}
 function appendClock(node,kind,value){
  node.dataset.tick=kind;node.dataset.date=value;node.textContent=kind==='age'?age(value):left(value);return node;
 }
