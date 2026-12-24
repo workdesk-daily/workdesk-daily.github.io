@@ -273,12 +273,17 @@ body:has(.project-board){background:radial-gradient(ellipse at 15% -10%,#1c2e4b 
 @media(any-pointer:coarse),(max-width:640px){
  .project-board .board-card>.work-card-link,.project-board .board-card>.work-card-link::after{pointer-events:none}
  .project-board .board-card{cursor:pointer}
- .project-board .priority-rank{min-height:44px;min-width:64px}
 }
 
-.project-board .priority-rank{position:relative;z-index:3;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
-.project-board .board-card.work-dragging .priority-rank{cursor:grabbing}
-@media(any-pointer:coarse){.project-board .priority-rank{min-height:44px}}
+
+.project-board .board-card .board-identity{padding-right:0;flex:1;min-width:0}
+.project-board .board-card .board-card-head{align-items:center}
+.project-board .board-head-tools{display:flex;flex:none;gap:4px;align-items:center;position:relative;z-index:5}
+.project-board .board-head-tools>.board-menu{position:static;width:36px;min-height:44px}
+.project-board .board-move-handle{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:54px;min-height:44px;padding:0 6px;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 30%,transparent);border-radius:9px;color:var(--secondary);font-size:.76rem;font-weight:750;background:transparent;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+.project-board .board-move-handle .priority-grip{font-size:1.12rem}
+.project-board .board-card.work-dragging .board-move-handle{cursor:grabbing}
+
 </style></head><body><header class="top"><div class="shell line"><button type="button" class="brand" id="brand"><span class="mark" aria-hidden="true">▦</span>프로젝트 작업실</button><div class="row"><button type="button" class="mobile" id="menu" aria-controls="side" aria-expanded="false">프로젝트 목록</button><span class="date" id="todayDate"></span><span class="private">나만 보기</span></div></div></header>
 <div class="shell" id="shell"><section class="intro">
 <div class="focus" id="focus" hidden></div><div id="message" class="message" aria-live="polite"></div></section>
@@ -481,7 +486,7 @@ function dragSource(card,anchor,key){
  });
  card.addEventListener('dragend',()=>{draggedProject=null;clearDropStyle()});
 }
-function touchReorder(handle,card,key,list){
+function touchReorder(handle,card,key,list,onTap){
  let active=null;
  const paint=()=>{
   if(!active?.moving)return;
@@ -514,12 +519,12 @@ function touchReorder(handle,card,key,list){
   const {id,frame,dest,moving}=active;
   active=null;
   if(frame!=null)cancelAnimationFrame(frame);
-  if(handle.hasPointerCapture(id))handle.releasePointerCapture(id);
+  if(handle.hasPointerCapture?.(id))handle.releasePointerCapture(id);
   clearDropStyle();
   if(ev?.type==='pointerup'&&moving&&dest!=null){ev.preventDefault();void moveProject(key,dest);}
  }
  handle.addEventListener('pointerdown',ev=>{
-  if(!ready||busy||active||!ev.isPrimary||!['touch','pen'].includes(ev.pointerType))return;
+  if(!ready||busy||active||!ev.isPrimary||ev.pointerType!=='pen')return;
   ev.preventDefault();
   active={id:ev.pointerId,startX:ev.clientX,startY:ev.clientY,x:ev.clientX,y:ev.clientY,moving:false,dest:null};
   handle.setPointerCapture(ev.pointerId);
@@ -534,6 +539,32 @@ function touchReorder(handle,card,key,list){
   if(active.moving){ev.preventDefault();paint();}
  });
  for(const type of ['pointerup','pointercancel','lostpointercapture'])handle.addEventListener(type,finish);
+ // Direct touch events avoid the webview's long-press link/drag handling.
+ const touchEvent=(ev,t,type)=>({pointerId:t.identifier,clientX:t.clientX,clientY:t.clientY,type,preventDefault:()=>ev.preventDefault()});
+ handle.addEventListener('touchstart',ev=>{
+  if(active||!ready||busy||ev.touches.length!==1)return;
+  const t=ev.changedTouches[0];if(!t)return;
+  ev.preventDefault();ev.stopPropagation();
+  active={id:t.identifier,startX:t.clientX,startY:t.clientY,x:t.clientX,y:t.clientY,moving:false,dest:null,touch:true};
+ },{passive:false});
+ handle.addEventListener('touchmove',ev=>{
+  if(!active?.touch)return;
+  const t=Array.from(ev.changedTouches).find(x=>x.identifier===active.id);if(!t)return;
+  ev.preventDefault();
+  active.x=t.clientX;active.y=t.clientY;
+  if(!active.moving&&Math.hypot(active.x-active.startX,active.y-active.startY)>=7){
+   active.moving=true;card.classList.add('work-dragging');active.frame=requestAnimationFrame(scroll);
+  }
+  if(active.moving)paint();
+ },{passive:false});
+ for(const type of ['touchend','touchcancel'])handle.addEventListener(type,ev=>{
+  if(!active?.touch)return;
+  const t=Array.from(ev.changedTouches).find(x=>x.identifier===active.id);if(!t)return;
+  ev.preventDefault();
+  const tap=type==='touchend'&&!active.moving;
+  finish(touchEvent(ev,t,type==='touchend'?'pointerup':'pointercancel'));
+  if(tap)onTap?.();
+ },{passive:false});
  handle.addEventListener('contextmenu',ev=>{ev.preventDefault();ev.stopPropagation()});
 }
 function showRow(row){if(row.room)select(row.project||row.key,row.room);}
@@ -586,13 +617,20 @@ function dayHome(){
    card.dataset.band=index%2===0?'odd':'even';
    const head=E('div','board-card-head'),identity=E('div','board-identity'),titleBox=E('div','board-card-title');
    const rank=E('div','priority-rank'); 
-   const grip=E('span','priority-grip','⠿');grip.setAttribute('aria-hidden','true');
-   rank.append(grip,E('span','priority-number',(index+1)+'순위'));
+   rank.append(E('span','priority-number',(index+1)+'순위'));
    identity.append(rank,titleBox);
    const flag=E('span','board-status',marked||w.status); flag.dataset.state=marked==='완료'?'done':marked?'skipped':running?'running':'open';
    titleBox.append(E('h3','work-title',w.title),flag);
    const menu=b('⋯',()=>showCardMenu(w,index,marked,running),'board-menu');menu.setAttribute('aria-label',w.title+' 카드 메뉴');menu.setAttribute('aria-haspopup','dialog');menu.title='우선순위 변경 · 상세 · 삭제';
-   head.append(identity,menu);
+   const tools=E('div','board-head-tools'), grip=E('span','priority-grip','⠿');
+   grip.setAttribute('aria-hidden','true');
+   const move=E('span','board-move-handle');
+   move.setAttribute('role','button');move.tabIndex=0;move.setAttribute('aria-label',w.title+' 순서 이동');
+   move.append(grip,E('span','','이동'));
+   const showMove=()=>showCardMenu(w,index,marked,running);
+   move.addEventListener('click',showMove);
+   move.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();showMove();}});
+   tools.append(move,menu);head.append(identity,tools);
    const next=E('p','board-next');next.append(icon('cue'),E('strong','','다음 할 일'),E('span','',w.next));
    const footer=E('div','board-card-footer');
    const progress=E('details','board-progress'),sum=E('summary');
@@ -613,10 +651,10 @@ function dayHome(){
    }
    const cardLink=sourceLink(w);card.append(cardLink);
    card.addEventListener('click',ev=>{
-    if(ev.defaultPrevented||ev.button!==0||draggedProject||ev.target.closest('a,button,select,label,summary,details,dialog,.priority-rank'))return;
+    if(ev.defaultPrevented||ev.button!==0||draggedProject||ev.target.closest('a,button,select,label,summary,details,dialog,.board-move-handle'))return;
     cardLink.click();
    });
-   dragSource(card,cardLink,w.key);dropZone(card,w.key,index);touchReorder(rank,card,w.key,list);
+   dragSource(card,cardLink,w.key);dropZone(card,w.key,index);touchReorder(move,card,w.key,list,showMove);
    const content=E('div','board-card-body');content.append(next,footer);
    card.append(head,content);list.append(card);
  }
